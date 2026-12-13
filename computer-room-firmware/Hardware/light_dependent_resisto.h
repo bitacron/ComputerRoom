@@ -1,12 +1,12 @@
 #ifndef __LIGHT_DEPENDENT_RESISTO_H
 #define __LIGHT_DEPENDENT_RESISTO_H
 
-// ¹âÃôµç×è Ä£ÄâÊä³öÒı½Å PB1 -> ADC1 Í¨µÀ9
+// å…‰æ•ç”µé˜» æ¨¡æ‹Ÿè¾“å‡ºå¼•è„š PB1 -> ADC1 é€šé“9
 #define LDR_ADC          ADC1
 #define LDR_CHANNEL      ADC_Channel_9
 #define LDR_SAMPLE_TIME  ADC_SampleTime_55Cycles5
 
-// ²ÉÑù´ÎÊı£¨ÓÃÓÚÄ£ÄâÁ¿Æ½¾ùÂË²¨£©
+// é‡‡æ ·æ¬¡æ•°ï¼ˆç”¨äºæ¨¡æ‹Ÿé‡å¹³å‡æ»¤æ³¢ï¼‰
 #define LDRE_ADC_SAMPLES   10
 
 void LDR_Init_DO(void);

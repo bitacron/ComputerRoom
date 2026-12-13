@@ -3,8 +3,8 @@
 
 #include "stm32f10x.h"
 
-#define	Dev_Rro_Set  0 //Éè±¸ÊôĞÔÉÏ±¨
-#define Dev_Att_Acq  1  //Éè±¸ÊôĞÔ»ñÈ¡
+#define	Dev_Rro_Set  0 //è®¾å¤‡å±æ€§ä¸ŠæŠ¥
+#define Dev_Att_Acq  1  //è®¾å¤‡å±æ€§è·å–
 
 
 

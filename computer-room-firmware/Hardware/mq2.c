@@ -3,91 +3,91 @@
 #include "usart.h"
 #include "adc.h"
 #include <math.h>
-// --- ¶¨Òå³£Á¿£¨±ê¶¨ÓëÅ¨¶È¼ÆËã¹²ÓÃ£¬ÎðÔÙÁíÐ´Ò»Ì×£©---
-#define RL_VALUE        (5.0f)      // Ä£¿é¸ºÔØµç×è RL£¬µ¥Î» K¦¸£¬Çë°´Êµ¼ÊµçÂ·ÐÞ¸Ä
-#define VCC_VALUE       (5.0f)      // ´«¸ÐÆ÷»ØÂ·µçÑ¹ / ADC ²Î¿¼µçÑ¹
-#define ADC_MAX_VALUE   (4095.0f)   // 12 Î» ADC ÂúÁ¿³Ì
-#define CLEAN_AIR_RATIO (9.8f)      // ½à¾»¿ÕÆøÖÐ Rs/R0 µÄ±ÈÖµ (MQ-2 Í¨³£ÔÚ 9-10 Ö®¼ä)
-#define CAL_PPM         (613.9f)    // ÄâºÏ¹«Ê½ÖÐµÄ³£Êý (ÓÃÓÚ LPG/ÑÌÎí)
-#define CAL_EXPONENT    (-2.074f)   // ÄâºÏ¹«Ê½ÖÐµÄÖ¸Êý³£Êý
+// --- å®šä¹‰å¸¸é‡ï¼ˆæ ‡å®šä¸Žæµ“åº¦è®¡ç®—å…±ç”¨ï¼Œå‹¿å†å¦å†™ä¸€å¥—ï¼‰---
+#define RL_VALUE        (5.0f)      // æ¨¡å—è´Ÿè½½ç”µé˜» RLï¼Œå•ä½ KÎ©ï¼Œè¯·æŒ‰å®žé™…ç”µè·¯ä¿®æ”¹
+#define VCC_VALUE       (5.0f)      // ä¼ æ„Ÿå™¨å›žè·¯ç”µåŽ‹ / ADC å‚è€ƒç”µåŽ‹
+#define ADC_MAX_VALUE   (4095.0f)   // 12 ä½ ADC æ»¡é‡ç¨‹
+#define CLEAN_AIR_RATIO (9.8f)      // æ´å‡€ç©ºæ°”ä¸­ Rs/R0 çš„æ¯”å€¼ (MQ-2 é€šå¸¸åœ¨ 9-10 ä¹‹é—´)
+#define CAL_PPM         (613.9f)    // æ‹Ÿåˆå…¬å¼ä¸­çš„å¸¸æ•° (ç”¨äºŽ LPG/çƒŸé›¾)
+#define CAL_EXPONENT    (-2.074f)   // æ‹Ÿåˆå…¬å¼ä¸­çš„æŒ‡æ•°å¸¸æ•°
 		   
 
 /*******************************************************************************
-* º¯ÊýÃû£ºMQ2_Init_AO_ADC
-* ÃèÊö  £º³õÊ¼»¯ MQ2 Ä£ÄâÍ¨µÀ ADC£¨AO£¬PA1£©
-* ÊäÈë  £ºÎÞ
-* Êä³ö  £ºÎÞ
+* å‡½æ•°åï¼šMQ2_Init_AO_ADC
+* æè¿°  ï¼šåˆå§‹åŒ– MQ2 æ¨¡æ‹Ÿé€šé“ ADCï¼ˆAOï¼ŒPA1ï¼‰
+* è¾“å…¥  ï¼šæ— 
+* è¾“å‡º  ï¼šæ— 
 *******************************************************************************/															   
 void MQ2_Init_AO_ADC(void)
 { 	
 	ADC_InitTypeDef ADC_InitStructure; 
 	GPIO_InitTypeDef GPIO_InitStructure;
 
-	RCC_APB2PeriphClockCmd(RCC_APB2Periph_GPIOA |RCC_APB2Periph_ADC1	, ENABLE );	  //Ê¹ÄÜADC1Í¨µÀÊ±ÖÓ
+	RCC_APB2PeriphClockCmd(RCC_APB2Periph_GPIOA |RCC_APB2Periph_ADC1	, ENABLE );	  //ä½¿èƒ½ADC1é€šé“æ—¶é’Ÿ
 
-	RCC_ADCCLKConfig(RCC_PCLK2_Div6);   //ÉèÖÃADC·ÖÆµÒò×Ó6 72M/6=12,ADC×î´óÊ±¼ä²»ÄÜ³¬¹ý14M
+	RCC_ADCCLKConfig(RCC_PCLK2_Div6);   //è®¾ç½®ADCåˆ†é¢‘å› å­6 72M/6=12,ADCæœ€å¤§æ—¶é—´ä¸èƒ½è¶…è¿‡14M
 
-	//PA1 ×÷ÎªÄ£ÄâÍ¨µÀÊäÈëÒý½Å
+	//PA1 ä½œä¸ºæ¨¡æ‹Ÿé€šé“è¾“å…¥å¼•è„š
 	GPIO_InitStructure.GPIO_Pin = GPIO_Pin_1;
-	GPIO_InitStructure.GPIO_Mode = GPIO_Mode_AIN;		//Ä£ÄâÊäÈëÒý½Å
+	GPIO_InitStructure.GPIO_Mode = GPIO_Mode_AIN;		//æ¨¡æ‹Ÿè¾“å…¥å¼•è„š
 	GPIO_Init(GPIOA, &GPIO_InitStructure);
 
-	ADC_DeInit(ADC1);  //¸´Î»ADC1,½«ÍâÉè ADC1 µÄÈ«²¿¼Ä´æÆ÷ÖØÉèÎªÈ±Ê¡Öµ
+	ADC_DeInit(ADC1);  //å¤ä½ADC1,å°†å¤–è®¾ ADC1 çš„å…¨éƒ¨å¯„å­˜å™¨é‡è®¾ä¸ºç¼ºçœå€¼
 
-	ADC_InitStructure.ADC_Mode = ADC_Mode_Independent;	//ADC¹¤×÷Ä£Ê½:ADC1ºÍADC2¹¤×÷ÔÚ¶ÀÁ¢Ä£Ê½
-	ADC_InitStructure.ADC_ScanConvMode = DISABLE;	//Ä£Êý×ª»»¹¤×÷ÔÚµ¥Í¨µÀÄ£Ê½
-	ADC_InitStructure.ADC_ContinuousConvMode = DISABLE;	//Ä£Êý×ª»»¹¤×÷ÔÚµ¥´Î×ª»»Ä£Ê½
-	ADC_InitStructure.ADC_ExternalTrigConv = ADC_ExternalTrigConv_None;	//×ª»»ÓÉÈí¼þ¶ø²»ÊÇÍâ²¿´¥·¢Æô¶¯
-	ADC_InitStructure.ADC_DataAlign = ADC_DataAlign_Right;	//ADCÊý¾ÝÓÒ¶ÔÆë
-	ADC_InitStructure.ADC_NbrOfChannel = 1;	//Ë³Ðò½øÐÐ¹æÔò×ª»»µÄADCÍ¨µÀµÄÊýÄ¿
-	ADC_Init(ADC1, &ADC_InitStructure);	//¸ù¾ÝADC_InitStructÖÐÖ¸¶¨µÄ²ÎÊý³õÊ¼»¯ÍâÉèADCxµÄ¼Ä´æÆ÷
+	ADC_InitStructure.ADC_Mode = ADC_Mode_Independent;	//ADCå·¥ä½œæ¨¡å¼:ADC1å’ŒADC2å·¥ä½œåœ¨ç‹¬ç«‹æ¨¡å¼
+	ADC_InitStructure.ADC_ScanConvMode = DISABLE;	//æ¨¡æ•°è½¬æ¢å·¥ä½œåœ¨å•é€šé“æ¨¡å¼
+	ADC_InitStructure.ADC_ContinuousConvMode = DISABLE;	//æ¨¡æ•°è½¬æ¢å·¥ä½œåœ¨å•æ¬¡è½¬æ¢æ¨¡å¼
+	ADC_InitStructure.ADC_ExternalTrigConv = ADC_ExternalTrigConv_None;	//è½¬æ¢ç”±è½¯ä»¶è€Œä¸æ˜¯å¤–éƒ¨è§¦å‘å¯åŠ¨
+	ADC_InitStructure.ADC_DataAlign = ADC_DataAlign_Right;	//ADCæ•°æ®å³å¯¹é½
+	ADC_InitStructure.ADC_NbrOfChannel = 1;	//é¡ºåºè¿›è¡Œè§„åˆ™è½¬æ¢çš„ADCé€šé“çš„æ•°ç›®
+	ADC_Init(ADC1, &ADC_InitStructure);	//æ ¹æ®ADC_InitStructä¸­æŒ‡å®šçš„å‚æ•°åˆå§‹åŒ–å¤–è®¾ADCxçš„å¯„å­˜å™¨
 
   
-	ADC_Cmd(ADC1, ENABLE);	//Ê¹ÄÜÖ¸¶¨µÄADC1
+	ADC_Cmd(ADC1, ENABLE);	//ä½¿èƒ½æŒ‡å®šçš„ADC1
 	
-	ADC_ResetCalibration(ADC1);	//Ê¹ÄÜ¸´Î»Ð£×¼
+	ADC_ResetCalibration(ADC1);	//ä½¿èƒ½å¤ä½æ ¡å‡†
 	 
-	while(ADC_GetResetCalibrationStatus(ADC1));	//µÈ´ý¸´Î»Ð£×¼½áÊø
+	while(ADC_GetResetCalibrationStatus(ADC1));	//ç­‰å¾…å¤ä½æ ¡å‡†ç»“æŸ
 	
-	ADC_StartCalibration(ADC1);	 //¿ªÆôADÐ£×¼
+	ADC_StartCalibration(ADC1);	 //å¼€å¯ADæ ¡å‡†
  
-	while(ADC_GetCalibrationStatus(ADC1));	 //µÈ´ýÐ£×¼½áÊø
+	while(ADC_GetCalibrationStatus(ADC1));	 //ç­‰å¾…æ ¡å‡†ç»“æŸ
  
-//	ADC_SoftwareStartConvCmd(ADC1, ENABLE);		//Ê¹ÄÜÖ¸¶¨µÄADC1µÄÈí¼þ×ª»»Æô¶¯¹¦ÄÜ
+//	ADC_SoftwareStartConvCmd(ADC1, ENABLE);		//ä½¿èƒ½æŒ‡å®šçš„ADC1çš„è½¯ä»¶è½¬æ¢å¯åŠ¨åŠŸèƒ½
 
 }
 /*******************************************************************************
 * MQ2_Init_AO
-* ÃèÊö  £º³õÊ¼»¯MQ2ÑÌÎí´«¸ÐÆ÷µÄ GPIO£¬Ä£ÄâÐÅºÅAOÄ£¿é³õÊ¼»¯
-*         AOÒý½Å½ÓPA1
-* ÊäÈë  £ºÎÞ
-* Êä³ö  £ºÎÞ
+* æè¿°  ï¼šåˆå§‹åŒ–MQ2çƒŸé›¾ä¼ æ„Ÿå™¨çš„ GPIOï¼Œæ¨¡æ‹Ÿä¿¡å·AOæ¨¡å—åˆå§‹åŒ–
+*         AOå¼•è„šæŽ¥PA1
+* è¾“å…¥  ï¼šæ— 
+* è¾“å‡º  ï¼šæ— 
 *******************************************************************************/
 void MQ2_Init_AO(void)
 {
 	GPIO_InitTypeDef GPIO_InitStructure;
-	//PA1 ×÷ÎªÄ£ÄâÍ¨µÀÊäÈëÒý½Å
+	//PA1 ä½œä¸ºæ¨¡æ‹Ÿé€šé“è¾“å…¥å¼•è„š
 	GPIO_InitStructure.GPIO_Pin = GPIO_Pin_1;
-	GPIO_InitStructure.GPIO_Mode = GPIO_Mode_AIN;		//Ä£ÄâÊäÈëÒý½Å
+	GPIO_InitStructure.GPIO_Mode = GPIO_Mode_AIN;		//æ¨¡æ‹Ÿè¾“å…¥å¼•è„š
 	GPIO_Init(GPIOA, &GPIO_InitStructure);
 	RCC_APB2PeriphClockCmd(RCC_APB2Periph_GPIOA |RCC_APB2Periph_ADC1	, ENABLE );
 }		
 
 /*******************************************************************************
-* º¯ÊýÃû£ºMQ2_GetAnalog
-* ÃèÊö  £ºµ¥´Î¶ÁÈ¡ ADC Öµ
-* ÊäÈë  £ºÎÞ
-* Êä³ö  £º12Î» ADC ×ª»»Öµ£¨0-4095£©
+* å‡½æ•°åï¼šMQ2_GetAnalog
+* æè¿°  ï¼šå•æ¬¡è¯»å– ADC å€¼
+* è¾“å…¥  ï¼šæ— 
+* è¾“å‡º  ï¼š12ä½ ADC è½¬æ¢å€¼ï¼ˆ0-4095ï¼‰
 *******************************************************************************/
 u16 MQ2_GetAnalog(u8 ch)
 {	
 	return ADC_GetAnalog(ADC1, ch, ADC_SampleTime_239Cycles5);
 }
 /*******************************************************************************
-* º¯ÊýÃû£ºMQ2_GetAnalogAverage
-* ÃèÊö  £º¶à´Î²ÉÑùÈ¡Æ½¾ù£¬¼õÉÙ²¨¶¯
-* ÊäÈë  £ºÎÞ
-* Êä³ö  £ºÆ½¾ùºóµÄ ADC Öµ
+* å‡½æ•°åï¼šMQ2_GetAnalogAverage
+* æè¿°  ï¼šå¤šæ¬¡é‡‡æ ·å–å¹³å‡ï¼Œå‡å°‘æ³¢åŠ¨
+* è¾“å…¥  ï¼šæ— 
+* è¾“å‡º  ï¼šå¹³å‡åŽçš„ ADC å€¼
 *******************************************************************************/
 u16 MQ2_GetAnalogAverage(u8 ch,u8 times)
 {
@@ -101,65 +101,65 @@ u16 MQ2_GetAnalogAverage(u8 ch,u8 times)
 	return sum/times;
 }
 
-float R0 = 2.49f;  // ½à¾»¿ÕÆø±ê¶¨µÃµ½µÄ´«¸ÐÆ÷µç×è»ù×¼£¬¿ÉÓÉ MQ2_Calibrate ¸üÐÂ
+float R0 = 2.49f;  // æ´å‡€ç©ºæ°”æ ‡å®šå¾—åˆ°çš„ä¼ æ„Ÿå™¨ç”µé˜»åŸºå‡†ï¼Œå¯ç”± MQ2_Calibrate æ›´æ–°
 /*******************************************************************************
-* º¯ÊýÃû£ºMQ2_Calibrate
-* ÃèÊö  £º»ñÈ¡MQ2µÄR0Öµ
-* ÊäÈë  £ºÎÞ
-* Êä³ö  £ºR0Öµ
-* ËµÃ÷  £ºÃ¿¸öMQ2µÄR0Öµ²»ÏàÍ¬£¬»»ÐÂMQ2»òÕß³¤ÆÚÎ´Æô¶¯Ê±£¬ÐèÒªÏÈµ÷ÓÃÒ»´Î´Ëº¯Êý»ñÈ¡R0Öµ²¢ÐÞÕý¡£
+* å‡½æ•°åï¼šMQ2_Calibrate
+* æè¿°  ï¼šèŽ·å–MQ2çš„R0å€¼
+* è¾“å…¥  ï¼šæ— 
+* è¾“å‡º  ï¼šR0å€¼
+* è¯´æ˜Ž  ï¼šæ¯ä¸ªMQ2çš„R0å€¼ä¸ç›¸åŒï¼Œæ¢æ–°MQ2æˆ–è€…é•¿æœŸæœªå¯åŠ¨æ—¶ï¼Œéœ€è¦å…ˆè°ƒç”¨ä¸€æ¬¡æ­¤å‡½æ•°èŽ·å–R0å€¼å¹¶ä¿®æ­£ã€‚
 *******************************************************************************/
 void MQ2_Calibrate(void) {
     unsigned int adc_value;
     float Vrl, Rs;
 
     UsartPrintf(USART_DEBUG,"Calibrating MQ-2, please keep in clean air...\n");
-    Delay_ms(20000); // µÈ´ýÔ¤ÈÈ 20 Ãë
+    Delay_ms(20000); // ç­‰å¾…é¢„çƒ­ 20 ç§’
 
-    // »ñÈ¡ ADC Æ½¾ùÖµ
+    // èŽ·å– ADC å¹³å‡å€¼
     adc_value = MQ2_GetAnalogAverage(ADC_Channel_1, 10);
 
-    // 1. ¸ù¾Ý ADC Öµ¼ÆËã¸ºÔØµç×è RL ÉÏµÄµçÑ¹ Vrl
+    // 1. æ ¹æ® ADC å€¼è®¡ç®—è´Ÿè½½ç”µé˜» RL ä¸Šçš„ç”µåŽ‹ Vrl
     Vrl = (VCC_VALUE * (float)adc_value) / ADC_MAX_VALUE;
     if (Vrl < 0.001f) {
         UsartPrintf(USART_DEBUG, "Calibration failed: Vrl too low\n");
         return;
     }
 
-    // 2. ¸ù¾Ý·ÖÑ¹¹«Ê½¼ÆËã´«¸ÐÆ÷µç×è Rs
+    // 2. æ ¹æ®åˆ†åŽ‹å…¬å¼è®¡ç®—ä¼ æ„Ÿå™¨ç”µé˜» Rs
     //    Rs = ((Vc / Vrl) - 1.0f) * RL
     Rs = ((VCC_VALUE / Vrl) - 1.0f) * RL_VALUE;
 
-    // 3. ½à¾»¿ÕÆøÖÐ Rs / R0 = CLEAN_AIR_RATIO
+    // 3. æ´å‡€ç©ºæ°”ä¸­ Rs / R0 = CLEAN_AIR_RATIO
     R0 = Rs / CLEAN_AIR_RATIO;
 
     UsartPrintf(USART_DEBUG,"Calibration done! R0 = %.2f KOhm\n", R0);
 }
 
 /*******************************************************************************
-* º¯ÊýÃû£ºMQ2_GetGasPPM
-* ÃèÊö  £º»ñÈ¡ÑÌÎíÅ¨¶ÈPPMÖµ
-* ÊäÈë  £ºÎÞ
-* Êä³ö  £ºPPM£¬ÖµÔ½´ó±íÊ¾ÑÌÎíÔ½Å¨
-* ËµÃ÷  £ºÓë MQ2_Calibrate Ê¹ÓÃÍ¬Ò»Ì× RL_VALUE / VCC_VALUE / ADC_MAX_VALUE¡£
+* å‡½æ•°åï¼šMQ2_GetGasPPM
+* æè¿°  ï¼šèŽ·å–çƒŸé›¾æµ“åº¦PPMå€¼
+* è¾“å…¥  ï¼šæ— 
+* è¾“å‡º  ï¼šPPMï¼Œå€¼è¶Šå¤§è¡¨ç¤ºçƒŸé›¾è¶Šæµ“
+* è¯´æ˜Ž  ï¼šä¸Ž MQ2_Calibrate ä½¿ç”¨åŒä¸€å¥— RL_VALUE / VCC_VALUE / ADC_MAX_VALUEã€‚
 *******************************************************************************/
 float MQ2_GetGasPPM(void) {
-    // 1. »ñÈ¡ÂË²¨ºóµÄ ADC Öµ
+    // 1. èŽ·å–æ»¤æ³¢åŽçš„ ADC å€¼
     int adc = MQ2_GetAnalogAverage(ADC_Channel_1, 10);
 
-    // 2. ¼ÆËã VRL (¸ºÔØµç×èÉÏµÄµçÑ¹)
+    // 2. è®¡ç®— VRL (è´Ÿè½½ç”µé˜»ä¸Šçš„ç”µåŽ‹)
     float VRL = ((float)adc / ADC_MAX_VALUE) * VCC_VALUE;
     if (VRL < 0.001f) {
-        return 10000.0f; // ½Ó½ü¶ÌÂ·/Òì³££¬°´³¬Á¿³Ì´¦Àí
+        return 10000.0f; // æŽ¥è¿‘çŸ­è·¯/å¼‚å¸¸ï¼ŒæŒ‰è¶…é‡ç¨‹å¤„ç†
     }
 
-    // 3. ¼ÆËãµ±Ç°´«¸ÐÆ÷µç×è RS
+    // 3. è®¡ç®—å½“å‰ä¼ æ„Ÿå™¨ç”µé˜» RS
     float RS = (VCC_VALUE - VRL) / VRL * RL_VALUE;
 
-    // 4. ¼ÆËã±ÈÖµ Rs/R0
+    // 4. è®¡ç®—æ¯”å€¼ Rs/R0
     float ratio = RS / R0;
 
-    // 5. Í¨¹ýÃÝº¯Êý¼ÆËãÅ¨¶È£¨LPG/¿ÉÈ¼ÆøÌå³£ÓÃÄâºÏ£©
+    // 5. é€šè¿‡å¹‚å‡½æ•°è®¡ç®—æµ“åº¦ï¼ˆLPG/å¯ç‡ƒæ°”ä½“å¸¸ç”¨æ‹Ÿåˆï¼‰
     float ppm = CAL_PPM * powf(ratio, CAL_EXPONENT);
 
     if (ppm < 0) ppm = 0;
@@ -169,40 +169,40 @@ float MQ2_GetGasPPM(void) {
 }
 
 /*******************************************************************************
-* º¯ÊýÃû£ºMQ2_Init_DO
-* ÃèÊö  £º³õÊ¼»¯ MQ2 µÄÊý×ÖÊä³öÒý½Å£¨DO£©
-*         DOÒý½Å½ÓPA4
-* ÊäÈë  £ºÎÞ
-* Êä³ö  £ºÎÞ
+* å‡½æ•°åï¼šMQ2_Init_DO
+* æè¿°  ï¼šåˆå§‹åŒ– MQ2 çš„æ•°å­—è¾“å‡ºå¼•è„šï¼ˆDOï¼‰
+*         DOå¼•è„šæŽ¥PA4
+* è¾“å…¥  ï¼šæ— 
+* è¾“å‡º  ï¼šæ— 
 *******************************************************************************/
 void MQ2_Init_DO(void)
 {
     GPIO_InitTypeDef GPIO_InitStructure;
 
-    // Ê¹ÄÜ DO Òý½ÅËùÔÚµÄ GPIO Ê±ÖÓ
+    // ä½¿èƒ½ DO å¼•è„šæ‰€åœ¨çš„ GPIO æ—¶é’Ÿ
     RCC_APB2PeriphClockCmd(RCC_APB2Periph_GPIOA, ENABLE);
 
-    // ÅäÖÃ DO Òý½ÅÎªÊäÈëÄ£Ê½
-    // ×¢Òâ£º´ó¶àÊýÄ£¿éµÄ DO ÊÇ¿ªÂ©Êä³ö£¬ÄÚ²¿ÒÑÉÏÀ­£¬Òò´ËÅäÖÃÎª¸¡¿ÕÊäÈë»òÉÏÀ­ÊäÈë¾ù¿É
-    // ÕâÀïÊ¹ÓÃÉÏÀ­ÊäÈë£¬ÒÔÈ·±£µçÆ½ÎÈ¶¨
+    // é…ç½® DO å¼•è„šä¸ºè¾“å…¥æ¨¡å¼
+    // æ³¨æ„ï¼šå¤§å¤šæ•°æ¨¡å—çš„ DO æ˜¯å¼€æ¼è¾“å‡ºï¼Œå†…éƒ¨å·²ä¸Šæ‹‰ï¼Œå› æ­¤é…ç½®ä¸ºæµ®ç©ºè¾“å…¥æˆ–ä¸Šæ‹‰è¾“å…¥å‡å¯
+    // è¿™é‡Œä½¿ç”¨ä¸Šæ‹‰è¾“å…¥ï¼Œä»¥ç¡®ä¿ç”µå¹³ç¨³å®š
     GPIO_InitStructure.GPIO_Pin = GPIO_Pin_4;
-    GPIO_InitStructure.GPIO_Mode = GPIO_Mode_IPU;   // ÉÏÀ­ÊäÈë
+    GPIO_InitStructure.GPIO_Mode = GPIO_Mode_IPU;   // ä¸Šæ‹‰è¾“å…¥
     GPIO_Init(GPIOA, &GPIO_InitStructure);
 }
 
 /*******************************************************************************
-* º¯ÊýÃû£ºMQ2_GetDigital
-* ÃèÊö  £º¶ÁÈ¡ MQ2 µÄÊý×ÖÊä³ö×´Ì¬
-* ÊäÈë  £ºÎÞ
-* Êä³ö  £º0 = Î´¼ì²âµ½ÆøÌå£¨Å¨¶ÈµÍÓÚãÐÖµ£©£¬1 = ¼ì²âµ½ÆøÌå£¨Å¨¶È¸ßÓÚãÐÖµ£©
-* ×¢Òâ  £º¸ù¾ÝÄ£¿éÊµ¼ÊÊä³öµçÆ½µ÷Õû¡£Í¨³£Å¨¶È³¬¹ýãÐÖµÊ± DO Êä³öµÍµçÆ½¡£
+* å‡½æ•°åï¼šMQ2_GetDigital
+* æè¿°  ï¼šè¯»å– MQ2 çš„æ•°å­—è¾“å‡ºçŠ¶æ€
+* è¾“å…¥  ï¼šæ— 
+* è¾“å‡º  ï¼š0 = æœªæ£€æµ‹åˆ°æ°”ä½“ï¼ˆæµ“åº¦ä½ŽäºŽé˜ˆå€¼ï¼‰ï¼Œ1 = æ£€æµ‹åˆ°æ°”ä½“ï¼ˆæµ“åº¦é«˜äºŽé˜ˆå€¼ï¼‰
+* æ³¨æ„  ï¼šæ ¹æ®æ¨¡å—å®žé™…è¾“å‡ºç”µå¹³è°ƒæ•´ã€‚é€šå¸¸æµ“åº¦è¶…è¿‡é˜ˆå€¼æ—¶ DO è¾“å‡ºä½Žç”µå¹³ã€‚
 *******************************************************************************/
 uint8_t MQ2_GetDigital(void)
 {
-    // ¶ÁÈ¡ DO Òý½ÅµçÆ½£¬µÍµçÆ½±íÊ¾¼ì²âµ½ÆøÌå
-    // Èç¹ûÄãµÄÄ£¿éÊÇ¸ßµçÆ½ÓÐÐ§£¬Çë½« Bit_RESET ¸ÄÎª Bit_SET
+    // è¯»å– DO å¼•è„šç”µå¹³ï¼Œä½Žç”µå¹³è¡¨ç¤ºæ£€æµ‹åˆ°æ°”ä½“
+    // å¦‚æžœä½ çš„æ¨¡å—æ˜¯é«˜ç”µå¹³æœ‰æ•ˆï¼Œè¯·å°† Bit_RESET æ”¹ä¸º Bit_SET
     if (GPIO_ReadInputDataBit(GPIOA, GPIO_Pin_4) == Bit_RESET)
-        return 1;   // ¼ì²âµ½ÆøÌå
+        return 1;   // æ£€æµ‹åˆ°æ°”ä½“
     else
-        return 0;   // Î´¼ì²âµ½ÆøÌå
+        return 0;   // æœªæ£€æµ‹åˆ°æ°”ä½“
 }

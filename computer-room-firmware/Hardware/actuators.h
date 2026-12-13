@@ -5,12 +5,12 @@
 
 /* 
 Relay input active level: 1 = high, 0 = low.
-����Ӳ��ʵ�ʽ��߶���̵�����Ч��ƽ��1���ߵ�ƽ������0���͵�ƽ������
+根据硬件实际接线定义继电器有效电平（1：高电平触发；0：低电平触发）
 */
 #define LED_RELAY_ON_LEVEL                  1
 #define COOLING_FAN_RELAY_ON_LEVEL          0
 #define HEATER_RELAY_ON_LEVEL               0
-#define HUMIDIFIER_RELAY_ON_LEVEL           0
+#define HUMIDIFIER_RELAY_ON_LEVEL           1
 #define DEHUMIDIFYING_FAN_RELAY_ON_LEVEL    0
 
 void Actuators_Init(void);

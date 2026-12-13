@@ -11,17 +11,17 @@
 #include <stdio.h>
 
 
-#define WIFI_SSID 						"CMCC-AC"								//	WIFIµÄÃû³Æ ±ØĞëÓÃ2.4GµÄwifi²»ÄÜÓÃ5GµÄ£¬ÇÒ²»ÄÜÓÃÖĞÎÄ¡¢¿Õ¸ñ
-#define WIFI_PSWD 						"66661100"				    //	WIFIÃÜÂë
+#define WIFI_SSID 						"CMCC-AC"								//	WIFIçš„åç§° å¿…é¡»ç”¨2.4Gçš„wifiä¸èƒ½ç”¨5Gçš„ï¼Œä¸”ä¸èƒ½ç”¨ä¸­æ–‡ã€ç©ºæ ¼
+#define WIFI_PSWD 						"66661100"				    //	WIFIå¯†ç 
 
-//#define SERVER_HOST						"mqtts.heclouds.com"			//	MQTT·şÎñÆ÷ÓòÃû»òIP
-#define SERVER_PORT						"1883"								//	MQTT·şÎñÆ÷¶Ë¿Ú£¨Ò»°ãÎª1883²»ÓÃ¸Ä£©
-#define TIME_HTTP_PORT					"8080"								//	ÒµÎñ·şÎñHTTP¶Ë¿Ú£¬ÓÃÓÚ /api/time Ğ£Ê±
+//#define SERVER_HOST						"mqtts.heclouds.com"			//	MQTTæœåŠ¡å™¨åŸŸåæˆ–IP
+#define SERVER_PORT						"1883"								//	MQTTæœåŠ¡å™¨ç«¯å£ï¼ˆä¸€èˆ¬ä¸º1883ä¸ç”¨æ”¹ï¼‰
+#define TIME_HTTP_PORT					"8080"								//	ä¸šåŠ¡æœåŠ¡HTTPç«¯å£ï¼Œç”¨äº /api/time æ ¡æ—¶
 
-//#define SERVER_HOST						"broker.emqx.io"			//	MQTT·şÎñÆ÷ÓòÃû»òIP
-#define SERVER_HOST						"192.168.1.3"			//	MQTT·şÎñÆ÷ÓòÃû»òIP
-#define ESP8266_WIFI_INFO			"AT+CWJAP=\"" WIFI_SSID "\",\"" WIFI_PSWD "\"\r\n"
-#define ESP8266_ONENET_INFO		"AT+CIPSTART=\"TCP\",\"" SERVER_HOST "\"," SERVER_PORT "\r\n"
+//#define SERVER_HOST						"broker.emqx.io"			//	MQTTæœåŠ¡å™¨åŸŸåæˆ–IP
+#define SERVER_HOST						"192.168.1.7"			//	MQTTæœåŠ¡å™¨åŸŸåæˆ–IP
+#define ESP8266_WIFI_CONNECT_CMD			"AT+CWJAP=\"" WIFI_SSID "\",\"" WIFI_PSWD "\"\r\n"
+#define ESP8266_TCP_CONNECT_CMD		"AT+CIPSTART=\"TCP\",\"" SERVER_HOST "\"," SERVER_PORT "\r\n"
 
 unsigned char esp8266_buf[2048];
 unsigned short esp8266_cnt = 0, esp8266_cntPre = 0;
@@ -29,10 +29,10 @@ unsigned short esp8266_cnt = 0, esp8266_cntPre = 0;
 extern u8 ESP8266_INIT_OK;
 
 /*******************************************************************************
-* º¯ÊıÃû£ºESP_Send
-* ÃèÊö  £ºÍ¨¹ı USART2 ·¢ËÍ×Ö·û´®£¨¼òÒ×µ÷ÊÔÓÃ£©
-* ÊäÈë  £ºstr-ÒÔ'\0'½áÎ²µÄ×Ö·û´®
-* Êä³ö  £ºÎŞ
+* å‡½æ•°åï¼šESP_Send
+* æè¿°  ï¼šé€šè¿‡ USART2 å‘é€å­—ç¬¦ä¸²ï¼ˆç®€æ˜“è°ƒè¯•ç”¨ï¼‰
+* è¾“å…¥  ï¼šstr-ä»¥'\0'ç»“å°¾çš„å­—ç¬¦ä¸²
+* è¾“å‡º  ï¼šæ— 
 *******************************************************************************/
 extern void ESP_Send(const char* str)
 {
@@ -45,10 +45,10 @@ extern void ESP_Send(const char* str)
 	Delay_ms(100);
 }
 /*******************************************************************************
-* º¯ÊıÃû£ºESP8266_Clear
-* ÃèÊö  £ºÇå¿Õ»º´æ
-* ÊäÈë  £ºÎŞ
-* Êä³ö  £ºÎŞ
+* å‡½æ•°åï¼šESP8266_Clear
+* æè¿°  ï¼šæ¸…ç©ºç¼“å­˜
+* è¾“å…¥  ï¼šæ— 
+* è¾“å‡º  ï¼šæ— 
 *******************************************************************************/
 void ESP8266_Clear(void)
 {
@@ -59,35 +59,35 @@ void ESP8266_Clear(void)
 }
 
 /*******************************************************************************
-* º¯ÊıÃû£ºESP8266_WaitRecive
-* ÃèÊö  £ºµÈ´ı½ÓÊÕÍê³É¡£Ñ­»·µ÷ÓÃ¼ì²âÊÇ·ñ½ÓÊÕÍê³É
-* ÊäÈë  £ºÎŞ
-* Êä³ö  £ºREV_OK-½ÓÊÕÍê³É REV_WAIT-½ÓÊÕ³¬Ê±Î´Íê³É
+* å‡½æ•°åï¼šESP8266_WaitRecive
+* æè¿°  ï¼šç­‰å¾…æ¥æ”¶å®Œæˆã€‚å¾ªç¯è°ƒç”¨æ£€æµ‹æ˜¯å¦æ¥æ”¶å®Œæˆ
+* è¾“å…¥  ï¼šæ— 
+* è¾“å‡º  ï¼šREV_OK-æ¥æ”¶å®Œæˆ REV_WAIT-æ¥æ”¶è¶…æ—¶æœªå®Œæˆ
 *******************************************************************************/
 _Bool ESP8266_WaitRecive(void)
 {
 
-	if(esp8266_cnt == 0) 							//Èç¹û½ÓÊÕ¼ÆÊıÎª0 ÔòËµÃ÷Ã»ÓĞ´¦ÓÚ½ÓÊÕÊı¾İÖĞ£¬ËùÒÔÖ±½ÓÌø³ö£¬½áÊøº¯Êı
+	if(esp8266_cnt == 0) 							//å¦‚æœæ¥æ”¶è®¡æ•°ä¸º0 åˆ™è¯´æ˜æ²¡æœ‰å¤„äºæ¥æ”¶æ•°æ®ä¸­ï¼Œæ‰€ä»¥ç›´æ¥è·³å‡ºï¼Œç»“æŸå‡½æ•°
 		return REV_WAIT;
 		
-	if(esp8266_cnt == esp8266_cntPre)				//Èç¹ûÉÏÒ»´ÎµÄÖµºÍÕâ´ÎÏàÍ¬£¬ÔòËµÃ÷½ÓÊÕÍê±Ï
+	if(esp8266_cnt == esp8266_cntPre)				//å¦‚æœä¸Šä¸€æ¬¡çš„å€¼å’Œè¿™æ¬¡ç›¸åŒï¼Œåˆ™è¯´æ˜æ¥æ”¶å®Œæ¯•
 	{
-		esp8266_cnt = 0;							//Çå0½ÓÊÕ¼ÆÊı
+		esp8266_cnt = 0;							//æ¸…0æ¥æ”¶è®¡æ•°
 			
-		return REV_OK;								//·µ»Ø½ÓÊÕÍê³É±êÖ¾
+		return REV_OK;								//è¿”å›æ¥æ”¶å®Œæˆæ ‡å¿—
 	}
 		
-	esp8266_cntPre = esp8266_cnt;					//ÖÃÎªÏàÍ¬
+	esp8266_cntPre = esp8266_cnt;					//ç½®ä¸ºç›¸åŒ
 	
-	return REV_WAIT;								//·µ»Ø½ÓÊÕÎ´Íê³É±êÖ¾
+	return REV_WAIT;								//è¿”å›æ¥æ”¶æœªå®Œæˆæ ‡å¿—
 
 }
 
 /*******************************************************************************
-* º¯ÊıÃû£ºESP8266_SendCmd
-* ÃèÊö  £º·¢ËÍÃüÁî
-* ÊäÈë  £ºcmd£ºÃüÁî res£ºĞèÒª¼ì²éµÄ·µ»ØÖ¸Áî
-* Êä³ö  £º0-³É¹¦ 1-Ê§°Ü
+* å‡½æ•°åï¼šESP8266_SendCmd
+* æè¿°  ï¼šå‘é€å‘½ä»¤
+* è¾“å…¥  ï¼šcmdï¼šå‘½ä»¤ resï¼šéœ€è¦æ£€æŸ¥çš„è¿”å›æŒ‡ä»¤
+* è¾“å‡º  ï¼š0-æˆåŠŸ 1-å¤±è´¥
 *******************************************************************************/
 _Bool ESP8266_SendCmd(char *cmd, char *res)
 {
@@ -98,15 +98,15 @@ _Bool ESP8266_SendCmd(char *cmd, char *res)
 	
 	while(timeOut--)
 	{
-		if(ESP8266_WaitRecive() == REV_OK)							//Èç¹ûÊÕµ½Êı¾İ
+		if(ESP8266_WaitRecive() == REV_OK)							//å¦‚æœæ”¶åˆ°æ•°æ®
 		{
-			if(strstr((const char *)esp8266_buf, res) != NULL)		//Èç¹û¼ìË÷µ½¹Ø¼ü´Ê
+			if(strstr((const char *)esp8266_buf, res) != NULL)		//å¦‚æœæ£€ç´¢åˆ°å…³é”®è¯
 			{
-				ESP8266_Clear();									//Çå¿Õ»º´æ
+				ESP8266_Clear();									//æ¸…ç©ºç¼“å­˜
 				
 				return 0;
 			}
-			/* Ã÷È·Ê§°ÜÊ±¾¡¿ì·µ»Ø£¬±ÜÃâÎŞSNTPÃüÁî¿ÕµÈ */
+			/* æ˜ç¡®å¤±è´¥æ—¶å°½å¿«è¿”å›ï¼Œé¿å…æ— SNTPå‘½ä»¤ç©ºç­‰ */
 			if (res[0] != '\0' &&
 				(strstr((const char *)esp8266_buf, "ERROR") != NULL ||
 				 strstr((const char *)esp8266_buf, "FAIL") != NULL))
@@ -124,21 +124,21 @@ _Bool ESP8266_SendCmd(char *cmd, char *res)
 }
 
 /*******************************************************************************
-* º¯ÊıÃû£ºESP8266_SendData
-* ÃèÊö  £º·¢ËÍÊı¾İ
-* ÊäÈë  £ºdata£ºÊı¾İ len£º³¤¶È
-* Êä³ö  £ºÎŞ
+* å‡½æ•°åï¼šESP8266_SendData
+* æè¿°  ï¼šå‘é€æ•°æ®
+* è¾“å…¥  ï¼šdataï¼šæ•°æ® lenï¼šé•¿åº¦
+* è¾“å‡º  ï¼šæ— 
 *******************************************************************************/
 void ESP8266_SendData(unsigned char *data, unsigned short len)
 {
 
 	char cmdBuf[32];
 	
-	ESP8266_Clear();								//Çå¿Õ½ÓÊÕ»º´æ
-	sprintf(cmdBuf, "AT+CIPSEND=%d\r\n", len);		//·¢ËÍÃüÁî
-	if(!ESP8266_SendCmd(cmdBuf, ">"))				//ÊÕµ½¡®>¡¯Ê±¿ÉÒÔ·¢ËÍÊı¾İ
+	ESP8266_Clear();								//æ¸…ç©ºæ¥æ”¶ç¼“å­˜
+	sprintf(cmdBuf, "AT+CIPSEND=%d\r\n", len);		//å‘é€å‘½ä»¤
+	if(!ESP8266_SendCmd(cmdBuf, ">"))				//æ”¶åˆ°â€˜>â€™æ—¶å¯ä»¥å‘é€æ•°æ®
 	{
-		Usart_SendString(USART2, data, len);		//·¢ËÍÉè±¸Á¬½ÓÇëÇóÊı¾İ
+		Usart_SendString(USART2, data, len);		//å‘é€è®¾å¤‡è¿æ¥è¯·æ±‚æ•°æ®
 	}
 	else
 	{
@@ -148,10 +148,10 @@ void ESP8266_SendData(unsigned char *data, unsigned short len)
 }
 
 /*******************************************************************************
-* º¯ÊıÃû£ºESP8266_GetIPD
-* ÃèÊö  £º»ñÈ¡Æ½Ì¨·µ»ØµÄÊı¾İ¡£²»Í¬ÍøÂçÉè±¸·µ»ØµÄ¸ñÊ½²»Í¬£¬ĞèÒªÈ¥µ÷ÊÔ ÈçESP8266µÄ·µ»Ø¸ñÊ½Îª "+IPD,x:yyy" x´ú±íÊı¾İ³¤¶È£¬yyyÊÇÊı¾İÄÚÈİ
-* ÊäÈë  £ºµÈ´ıµÄÊ±¼ä(³ËÒÔ10ms)
-* Êä³ö  £ºÆ½Ì¨·µ»ØµÄÔ­Ê¼Êı¾İ
+* å‡½æ•°åï¼šESP8266_GetIPD
+* æè¿°  ï¼šè·å–å¹³å°è¿”å›çš„æ•°æ®ã€‚ä¸åŒç½‘ç»œè®¾å¤‡è¿”å›çš„æ ¼å¼ä¸åŒï¼Œéœ€è¦å»è°ƒè¯• å¦‚ESP8266çš„è¿”å›æ ¼å¼ä¸º "+IPD,x:yyy" xä»£è¡¨æ•°æ®é•¿åº¦ï¼Œyyyæ˜¯æ•°æ®å†…å®¹
+* è¾“å…¥  ï¼šç­‰å¾…çš„æ—¶é—´(ä¹˜ä»¥10ms)
+* è¾“å‡º  ï¼šå¹³å°è¿”å›çš„åŸå§‹æ•°æ®
 *******************************************************************************/
 unsigned char *ESP8266_GetIPD(unsigned short timeOut)
 {
@@ -160,16 +160,16 @@ unsigned char *ESP8266_GetIPD(unsigned short timeOut)
 	
 	do
 	{
-		if(ESP8266_WaitRecive() == REV_OK)								//Èç¹û½ÓÊÕÍê³É
+		if(ESP8266_WaitRecive() == REV_OK)								//å¦‚æœæ¥æ”¶å®Œæˆ
 		{
-			ptrIPD = strstr((char *)esp8266_buf, "IPD,");				//ËÑË÷¡°IPD¡±Í·
-			if(ptrIPD == NULL)											//Èç¹ûÃ»ÕÒµ½£¬¿ÉÄÜÊÇIPDÍ·µÄÑÓ³Ù£¬»¹ÊÇĞèÒªµÈ´ıÒ»»á£¬µ«²»»á³¬¹ıÉè¶¨µÄÊ±¼ä
+			ptrIPD = strstr((char *)esp8266_buf, "IPD,");				//æœç´¢â€œIPDâ€å¤´
+			if(ptrIPD == NULL)											//å¦‚æœæ²¡æ‰¾åˆ°ï¼Œå¯èƒ½æ˜¯IPDå¤´çš„å»¶è¿Ÿï¼Œè¿˜æ˜¯éœ€è¦ç­‰å¾…ä¸€ä¼šï¼Œä½†ä¸ä¼šè¶…è¿‡è®¾å®šçš„æ—¶é—´
 			{
 				//UsartPrintf(USART_DEBUG, "\"IPD\" not found\r\n");
 			}
 			else
 			{
-				ptrIPD = strchr(ptrIPD, ':');							//ÕÒµ½':'
+				ptrIPD = strchr(ptrIPD, ':');							//æ‰¾åˆ°':'
 				if(ptrIPD != NULL)
 				{
 					ptrIPD++;
@@ -181,18 +181,18 @@ unsigned char *ESP8266_GetIPD(unsigned short timeOut)
 			}
 		}
 		Delay_ms(5);
-		timeOut--;	//ÑÓÊ±µÈ´ı
+		timeOut--;	//å»¶æ—¶ç­‰å¾…
 	} while(timeOut > 0);
 	
-	return NULL;														//³¬Ê±»¹Î´ÕÒµ½£¬·µ»Ø¿ÕÖ¸Õë
+	return NULL;														//è¶…æ—¶è¿˜æœªæ‰¾åˆ°ï¼Œè¿”å›ç©ºæŒ‡é’ˆ
 
 }
 
 /*******************************************************************************
-* º¯ÊıÃû£ºESP8266_Init
-* ÃèÊö  £º³õÊ¼»¯ESP8266
-* ÊäÈë  £ºÎŞ
-* Êä³ö  £ºÎŞ
+* å‡½æ•°åï¼šESP8266_Init
+* æè¿°  ï¼šåˆå§‹åŒ–ESP8266
+* è¾“å…¥  ï¼šæ— 
+* è¾“å‡º  ï¼šæ— 
 *******************************************************************************/
 void ESP8266_Init(void)
 {
@@ -201,9 +201,9 @@ void ESP8266_Init(void)
 //	
 //	RCC_APB2PeriphClockCmd(RCC_APB2Periph_GPIOA, ENABLE);
 
-//	//ESP8266¸´Î»Òı½Å
+//	//ESP8266å¤ä½å¼•è„š
 //	GPIO_Initure.GPIO_Mode = GPIO_Mode_Out_PP;
-//	GPIO_Initure.GPIO_Pin = GPIO_Pin_14;					//GPIOC14-¸´Î»
+//	GPIO_Initure.GPIO_Pin = GPIO_Pin_14;					//GPIOC14-å¤ä½
 //	GPIO_Initure.GPIO_Speed = GPIO_Speed_50MHz;
 //	GPIO_Init(GPIOC, &GPIO_Initure);
 //	
@@ -214,68 +214,71 @@ void ESP8266_Init(void)
 	
 	ESP8266_Clear();
 	
-	UsartPrintf(USART_DEBUG, "> 0. AT - ²âÊÔMCU-8266Í¨Ñ¶\r\n");
+	UsartPrintf(USART_DEBUG, "> 0. AT - Test AT communication!\r\n");
 	while(ESP8266_SendCmd("AT\r\n", "OK"))
 		Delay_ms(500);
 	
-	UsartPrintf(USART_DEBUG, "> 1. AT+RST - Èí¸´Î»8266\r\n");
+	// è½¯å¤ä½ESP88266
+	UsartPrintf(USART_DEBUG, "> 1. AT+RST - Reset ESP8266!\r\n");
 	ESP8266_SendCmd("AT+RST\r\n", "");
 		Delay_ms(500);
+	
 	ESP8266_SendCmd("AT+CIPCLOSE\r\n", "");
 		Delay_ms(500);
-	UsartPrintf(USART_DEBUG, "> 2. AT+CWMODE=1,1 - ÉèÖÃ8266¹¤×÷Ä£Ê½ÎªSTA\r\n");
+	// è®¾ç½®8266å·¥ä½œæ¨¡å¼ä¸ºSTA 
+	UsartPrintf(USART_DEBUG, "> 2. AT+CWMODE=1 - set Station mode!\r\n");
 	while(ESP8266_SendCmd("AT+CWMODE=1\r\n", "OK"))
 		Delay_ms(500);
 	
-	UsartPrintf(USART_DEBUG, "> 3. AT+CWDHCP=1,1 - Ê¹ÄÜSTAÄ£Ê½ÏÂDHCP\r\n");
+	// ä½¿èƒ½STAæ¨¡å¼ä¸‹DHCP
+	UsartPrintf(USART_DEBUG, "> 3. AT+CWDHCP=1,1 - Enable DHCP for station!\r\n");
 	while(ESP8266_SendCmd("AT+CWDHCP=1,1\r\n", "OK"))
 		Delay_ms(500);
 	
-
-	UsartPrintf(USART_DEBUG, "> 4. AT+CWJAP - Á¬½ÓWIFI\r\n");
-	while(ESP8266_SendCmd(ESP8266_WIFI_INFO, "GOT IP"))
+  // è¿æ¥WIFI
+	UsartPrintf(USART_DEBUG, "> 4. AT+CWJAP - Connect to Wi-Fi!\r\n");
+	while(ESP8266_SendCmd(ESP8266_WIFI_CONNECT_CMD, "GOT IP"))
 		Delay_ms(500);
 
-	/* Ğ£Ê±£ºÓÅÏÈ SNTP£¨ĞÂ AT ¹Ì¼ş£©£»Ê§°ÜÔò HTTP Date£¨¼æÈİ¾É¹Ì¼ş£© */
-	UsartPrintf(USART_DEBUG, "> 5. Time sync - SNTP/HTTPĞ£Ê±\r\n");
+	/* æ ¡æ—¶ï¼šä¼˜å…ˆ SNTPï¼ˆæ–° AT å›ºä»¶ï¼‰ï¼›å¤±è´¥åˆ™ HTTP Dateï¼ˆå…¼å®¹æ—§å›ºä»¶ï¼‰ */
+	UsartPrintf(USART_DEBUG, "> 5. Time sync - Sync time via SNTP/HTTP!\r\n");
 	ESP8266_SNTP_Init();
 
-	/* Ğ£Ê±¹ı³Ì¿ÉÄÜ´òÂÒ×´Ì¬£¬Á¬ MQTT Ç°È·ÈÏ AT ÈÔ¿ÉÓÃ */
+	/* æ ¡æ—¶è¿‡ç¨‹å¯èƒ½æ‰“ä¹±çŠ¶æ€ï¼Œè¿ MQTT å‰ç¡®è®¤ AT ä»å¯ç”¨ */
 	ESP8266_Clear();
 	while (ESP8266_SendCmd("AT\r\n", "OK"))
 		Delay_ms(200);
 
-	UsartPrintf(USART_DEBUG, "> 6. AT+CIPSTART - Á¬½Ó·şÎñÆ÷ %s:%s\r\n", SERVER_HOST, SERVER_PORT);
+	// è¿æ¥æœåŠ¡å™¨
+	UsartPrintf(USART_DEBUG, "> 6. AT+CIPSTART -  Connect to TCP server %s:%s\r\n", SERVER_HOST, SERVER_PORT);
 	{
 		unsigned char cip_retry = 0;
-		while (ESP8266_SendCmd(ESP8266_ONENET_INFO, "CONNECT"))
+		while (ESP8266_SendCmd(ESP8266_TCP_CONNECT_CMD, "CONNECT"))
 		{
 			Delay_ms(500);
 			cip_retry++;
 			if ((cip_retry % 10) == 0)
 			{
-				UsartPrintf(USART_DEBUG,
-					"WARN: CIPSTART ÈÔÊ§°Ü(µÚ%d´Î)£¬Çë¼ì²éMQTT·şÎñÊÇ·ñÔÚÏß¡¢IP/¶Ë¿ÚÊÇ·ñÕıÈ·\r\n",
-					cip_retry);
+				UsartPrintf(USART_DEBUG, "WARN: CIPSTART failed(attempt %), Check MQTT broker, IP and port.\r\n", cip_retry);
 			}
 		}
 	}
 	ESP8266_INIT_OK = 1;
-	UsartPrintf(USART_DEBUG, "> 7. ESP8266 Init OK - ESP8266³õÊ¼»¯³É¹¦\r\n");
+	UsartPrintf(USART_DEBUG, "> 7. ESP8266 Init OK - Initialization complete!\r\n");
 }
 
-/* ---------- Éè±¸²àÇ½ÖÓ»º´æ£ºHTTP/SNTP ³É¹¦ºóÓÃ millis ÍÆËã ---------- */
+/* ---------- è®¾å¤‡ä¾§å¢™é’Ÿç¼“å­˜ï¼šHTTP/SNTP æˆåŠŸåç”¨ millis æ¨ç®— ---------- */
 static uint8_t  s_time_valid = 0;
-static uint8_t  s_sntp_query_ok = 0;	/* 1=AT Ö§³Ö CIPSNTPTIME£¬ÉÏ±¨Ê±¿É²éÑ¯ */
+static uint8_t  s_sntp_query_ok = 0;	/* 1=AT æ”¯æŒ CIPSNTPTIMEï¼Œä¸ŠæŠ¥æ—¶å¯æŸ¥è¯¢ */
 static uint16_t s_year;
 static uint8_t  s_mon, s_day, s_hour, s_min, s_sec;
 static uint32_t s_sync_ms;
 
 /*******************************************************************************
-* º¯ÊıÃû£ºESP8266_MonthFromName
-* ÃèÊö  £ºÓ¢ÎÄÔÂ·İËõĞ´×ª 1~12
-* ÊäÈë  £ºname-ÖÁÉÙ 3 ×Ö·û£¬Èç "Aug"
-* Êä³ö  £º1~12£¬ÎŞ·¨Ê¶±ğ·µ»Ø 0
+* å‡½æ•°åï¼šESP8266_MonthFromName
+* æè¿°  ï¼šè‹±æ–‡æœˆä»½ç¼©å†™è½¬ 1~12
+* è¾“å…¥  ï¼šname-è‡³å°‘ 3 å­—ç¬¦ï¼Œå¦‚ "Aug"
+* è¾“å‡º  ï¼š1~12ï¼Œæ— æ³•è¯†åˆ«è¿”å› 0
 *******************************************************************************/
 static unsigned char ESP8266_MonthFromName(const char *name)
 {
@@ -296,8 +299,8 @@ static unsigned char ESP8266_MonthFromName(const char *name)
 }
 
 /*******************************************************************************
-* º¯ÊıÃû£ºESP8266_IsLeap
-* ÃèÊö  £ºÅĞ¶ÏÊÇ·ñÈòÄê
+* å‡½æ•°åï¼šESP8266_IsLeap
+* æè¿°  ï¼šåˆ¤æ–­æ˜¯å¦é—°å¹´
 *******************************************************************************/
 static uint8_t ESP8266_IsLeap(uint16_t y)
 {
@@ -305,8 +308,8 @@ static uint8_t ESP8266_IsLeap(uint16_t y)
 }
 
 /*******************************************************************************
-* º¯ÊıÃû£ºESP8266_CacheWallTime
-* ÃèÊö  £º»º´æÇ½ÖÓ²¢¼ÇÂ¼Í¬²½Ê±µÄ millis£¬¹©ºóĞøÍÆËã
+* å‡½æ•°åï¼šESP8266_CacheWallTime
+* æè¿°  ï¼šç¼“å­˜å¢™é’Ÿå¹¶è®°å½•åŒæ­¥æ—¶çš„ millisï¼Œä¾›åç»­æ¨ç®—
 *******************************************************************************/
 static void ESP8266_CacheWallTime(uint16_t y, uint8_t mon, uint8_t day,
 	uint8_t hour, uint8_t min, uint8_t sec)
@@ -322,9 +325,9 @@ static void ESP8266_CacheWallTime(uint16_t y, uint8_t mon, uint8_t day,
 }
 
 /*******************************************************************************
-* º¯ÊıÃû£ºESP8266_FormatCachedTime
-* ÃèÊö  £º°´»º´æÇ½ÖÓ + millis Æ«ÒÆ¸ñÊ½»¯Îª yyyy-MM-dd HH:mm:ss£¨Ä¬ÈÏ°´±¾µØÒÑĞ£Ê±Çø£©
-* Êä³ö  £º0-³É¹¦£¬1-ÎŞÓĞĞ§»º´æ
+* å‡½æ•°åï¼šESP8266_FormatCachedTime
+* æè¿°  ï¼šæŒ‰ç¼“å­˜å¢™é’Ÿ + millis åç§»æ ¼å¼åŒ–ä¸º yyyy-MM-dd HH:mm:ssï¼ˆé»˜è®¤æŒ‰æœ¬åœ°å·²æ ¡æ—¶åŒºï¼‰
+* è¾“å‡º  ï¼š0-æˆåŠŸï¼Œ1-æ— æœ‰æ•ˆç¼“å­˜
 *******************************************************************************/
 static _Bool ESP8266_FormatCachedTime(char *dst, unsigned short dst_len)
 {
@@ -351,7 +354,7 @@ static _Bool ESP8266_FormatCachedTime(char *dst, unsigned short dst_len)
 	min = (uint8_t)(carry % 60UL);
 	carry = (uint32_t)hour + carry / 60UL;
 	hour = (uint8_t)(carry % 24UL);
-	carry = carry / 24UL;	/* Ê£Óà°´¡°Ìì¡±ÀÛ¼Ó */
+	carry = carry / 24UL;	/* å‰©ä½™æŒ‰â€œå¤©â€ç´¯åŠ  */
 
 	while (carry > 0)
 	{
@@ -382,9 +385,9 @@ static _Bool ESP8266_FormatCachedTime(char *dst, unsigned short dst_len)
 }
 
 /*******************************************************************************
-* º¯ÊıÃû£ºESP8266_ParseSntpTime
-* ÃèÊö  £º½âÎö +CIPSNTPTIME ÔØºÉÎªÇ½ÖÓ²¢Ğ´Èë»º´æ
-* Êä³ö  £º0-³É¹¦£¬1-Ê§°Ü
+* å‡½æ•°åï¼šESP8266_ParseSntpTime
+* æè¿°  ï¼šè§£æ +CIPSNTPTIME è½½è·ä¸ºå¢™é’Ÿå¹¶å†™å…¥ç¼“å­˜
+* è¾“å‡º  ï¼š0-æˆåŠŸï¼Œ1-å¤±è´¥
 *******************************************************************************/
 static _Bool ESP8266_ParseSntpTime(const char *src)
 {
@@ -418,9 +421,9 @@ static _Bool ESP8266_ParseSntpTime(const char *src)
 }
 
 /*******************************************************************************
-* º¯ÊıÃû£ºESP8266_ParseMeasureTimeField
-* ÃèÊö  £º´Ó»º³åÖĞ½âÎö "measureTime":"yyyy-MM-dd HH:mm:ss" ²¢»º´æ£¨¶«°ËÇø£¬ÎŞĞèÔÙ¼Ó8£©
-* Êä³ö  £º0-³É¹¦£¬1-Ê§°Ü
+* å‡½æ•°åï¼šESP8266_ParseMeasureTimeField
+* æè¿°  ï¼šä»ç¼“å†²ä¸­è§£æ "measureTime":"yyyy-MM-dd HH:mm:ss" å¹¶ç¼“å­˜ï¼ˆä¸œå…«åŒºï¼Œæ— éœ€å†åŠ 8ï¼‰
+* è¾“å‡º  ï¼š0-æˆåŠŸï¼Œ1-å¤±è´¥
 *******************************************************************************/
 static _Bool ESP8266_ParseMeasureTimeField(const char *buf)
 {
@@ -446,9 +449,9 @@ static _Bool ESP8266_ParseMeasureTimeField(const char *buf)
 }
 
 /*******************************************************************************
-* º¯ÊıÃû£ºESP8266_ParseHttpDate
-* ÃèÊö  £º½âÎö HTTP Í· Date:£¨GMT£©²¢×ªÎª¶«°ËÇøºó»º´æ
-* Ê¾Àı  £ºDate: Sat, 22 Aug 2026 09:46:37 GMT
+* å‡½æ•°åï¼šESP8266_ParseHttpDate
+* æè¿°  ï¼šè§£æ HTTP å¤´ Date:ï¼ˆGMTï¼‰å¹¶è½¬ä¸ºä¸œå…«åŒºåç¼“å­˜
+* ç¤ºä¾‹  ï¼šDate: Sat, 22 Aug 2026 09:46:37 GMT
 *******************************************************************************/
 static _Bool ESP8266_ParseHttpDate(const char *buf)
 {
@@ -498,9 +501,9 @@ static _Bool ESP8266_ParseHttpDate(const char *buf)
 }
 
 /*******************************************************************************
-* º¯ÊıÃû£ºESP8266_HttpGetTimeOnce
-* ÃèÊö  £º¶ÔÖ¸¶¨ host:port ·¢ HTTP GET path£¬´ÓÏìÓ¦½âÎö measureTime »ò Date
-* Êä³ö  £º0-³É¹¦£¬1-Ê§°Ü
+* å‡½æ•°åï¼šESP8266_HttpGetTimeOnce
+* æè¿°  ï¼šå¯¹æŒ‡å®š host:port å‘ HTTP GET pathï¼Œä»å“åº”è§£æ measureTime æˆ– Date
+* è¾“å‡º  ï¼š0-æˆåŠŸï¼Œ1-å¤±è´¥
 *******************************************************************************/
 static _Bool ESP8266_HttpGetTimeOnce(const char *host, const char *port, const char *path)
 {
@@ -524,7 +527,7 @@ static _Bool ESP8266_HttpGetTimeOnce(const char *host, const char *port, const c
 		}
 	}
 
-	/* HTTP/1.0 + Connection:close£¬±ãÓÚ¾ÉÄ£×éÊÕÍê¼´¶Ï */
+	/* HTTP/1.0 + Connection:closeï¼Œä¾¿äºæ—§æ¨¡ç»„æ”¶å®Œå³æ–­ */
 	snprintf(req, sizeof(req),
 		"GET %s HTTP/1.0\r\nHost: %s\r\nConnection: close\r\n\r\n", path, host);
 	req_len = (unsigned short)strlen(req);
@@ -539,7 +542,7 @@ static _Bool ESP8266_HttpGetTimeOnce(const char *host, const char *port, const c
 	ESP8266_Clear();
 	Usart_SendString(USART2, (unsigned char *)req, req_len);
 
-	/* Ö±½ÓÂÖÑ¯½ÓÊÕ»º³å£¬±ÜÃâ WaitRecive Çå cnt µ¼ÖÂ·ÖÆ¬ÏìÓ¦±»¸²¸Ç */
+	/* ç›´æ¥è½®è¯¢æ¥æ”¶ç¼“å†²ï¼Œé¿å… WaitRecive æ¸… cnt å¯¼è‡´åˆ†ç‰‡å“åº”è¢«è¦†ç›– */
 	for (t = 0; t < 400; t++)
 	{
 		if (esp8266_cnt > 32)
@@ -567,22 +570,22 @@ static _Bool ESP8266_HttpGetTimeOnce(const char *host, const char *port, const c
 }
 
 /*******************************************************************************
-* º¯ÊıÃû£ºESP8266_SyncTimeByHttpDate
-* ÃèÊö  £ºHTTP Ğ£Ê±¡£ÓÅÏÈ¾ÖÓòÍøÒµÎñ·şÎñ /api/time£¨Óë MQTT Í¬»ú£©£¬ÔÙÊÔ¹«Íø Date
-* Êä³ö  £º0-³É¹¦£¬1-Ê§°Ü
+* å‡½æ•°åï¼šESP8266_SyncTimeByHttpDate
+* æè¿°  ï¼šHTTP æ ¡æ—¶ã€‚ä¼˜å…ˆå±€åŸŸç½‘ä¸šåŠ¡æœåŠ¡ /api/timeï¼ˆä¸ MQTT åŒæœºï¼‰ï¼Œå†è¯•å…¬ç½‘ Date
+* è¾“å‡º  ï¼š0-æˆåŠŸï¼Œ1-å¤±è´¥
 *******************************************************************************/
 static _Bool ESP8266_SyncTimeByHttpDate(void)
 {
 	UsartPrintf(USART_DEBUG, "Tips: fallback HTTP time sync...\r\n");
 
-	/* 1) Óë MQTT ÏàÍ¬Ö÷»úµÄ Spring Boot£¨ÎŞĞè¹«Íø DNS£© */
+	/* 1) ä¸ MQTT ç›¸åŒä¸»æœºçš„ Spring Bootï¼ˆæ— éœ€å…¬ç½‘ DNSï¼‰ */
 	if (ESP8266_HttpGetTimeOnce(SERVER_HOST, TIME_HTTP_PORT, "/api/time") == 0)
 	{
 		UsartPrintf(USART_DEBUG, "Tips: LAN /api/time sync OK\r\n");
 		return 0;
 	}
 
-	/* 2) ¹«Íø¶µµ×£¨²¿·ÖÂ·ÓÉÀ¹½Ø DNS/80 »áÊ§°Ü£© */
+	/* 2) å…¬ç½‘å…œåº•ï¼ˆéƒ¨åˆ†è·¯ç”±æ‹¦æˆª DNS/80 ä¼šå¤±è´¥ï¼‰ */
 	if (ESP8266_HttpGetTimeOnce("www.baidu.com", "80", "/") == 0)
 	{
 		UsartPrintf(USART_DEBUG, "Tips: public HTTP Date sync OK\r\n");
@@ -594,10 +597,10 @@ static _Bool ESP8266_SyncTimeByHttpDate(void)
 }
 
 /*******************************************************************************
-* º¯ÊıÃû£ºESP8266_GetTime
-* ÃèÊö  £º¶ÁÈ¡µ±Ç°Ç½ÖÓÎª yyyy-MM-dd HH:mm:ss£¨SNTP ¼´Ê±¶Á»ò»º´æÍÆËã£©
-* ÊäÈë  £ºtime_str/len
-* Êä³ö  £º0-³É¹¦£¬1-Ê§°Ü
+* å‡½æ•°åï¼šESP8266_GetTime
+* æè¿°  ï¼šè¯»å–å½“å‰å¢™é’Ÿä¸º yyyy-MM-dd HH:mm:ssï¼ˆSNTP å³æ—¶è¯»æˆ–ç¼“å­˜æ¨ç®—ï¼‰
+* è¾“å…¥  ï¼štime_str/len
+* è¾“å‡º  ï¼š0-æˆåŠŸï¼Œ1-å¤±è´¥
 *******************************************************************************/
 _Bool ESP8266_GetTime(char *time_str, unsigned short len)
 {
@@ -608,7 +611,7 @@ _Bool ESP8266_GetTime(char *time_str, unsigned short len)
 		return 1;
 	time_str[0] = '\0';
 
-	/* ½öµ±³õÊ¼»¯È·ÈÏ SNTP ¿ÉÓÃÊ±²Å·¢ AT£¬±ÜÃâ¾É¹Ì¼şÃ¿´ÎÉÏ±¨¿¨Ô¼ 0.5s */
+	/* ä»…å½“åˆå§‹åŒ–ç¡®è®¤ SNTP å¯ç”¨æ—¶æ‰å‘ ATï¼Œé¿å…æ—§å›ºä»¶æ¯æ¬¡ä¸ŠæŠ¥å¡çº¦ 0.5s */
 	if (s_sntp_query_ok)
 	{
 		ESP8266_Clear();
@@ -644,10 +647,10 @@ _Bool ESP8266_GetTime(char *time_str, unsigned short len)
 }
 
 /*******************************************************************************
-* º¯ÊıÃû£ºESP8266_SNTP_Init
-* ÃèÊö  £ºĞ£Ê±Èë¿Ú¡£ÏÈ¿ìËÙÊÔ SNTP£»Ê§°ÜÔÙÓÃ HTTP Date¡£¾ùÊ§°ÜÔòÉÏ±¨²»´ø measureTime
-* ÊäÈë  £ºÎŞ
-* Êä³ö  £ºÎŞ
+* å‡½æ•°åï¼šESP8266_SNTP_Init
+* æè¿°  ï¼šæ ¡æ—¶å…¥å£ã€‚å…ˆå¿«é€Ÿè¯• SNTPï¼›å¤±è´¥å†ç”¨ HTTP Dateã€‚å‡å¤±è´¥åˆ™ä¸ŠæŠ¥ä¸å¸¦ measureTime
+* è¾“å…¥  ï¼šæ— 
+* è¾“å‡º  ï¼šæ— 
 *******************************************************************************/
 void ESP8266_SNTP_Init(void)
 {
@@ -658,7 +661,7 @@ void ESP8266_SNTP_Init(void)
 	s_time_valid = 0;
 	s_sntp_query_ok = 0;
 
-	/* ¶àÊı°²ĞÅ¿É¾É AT ÎŞ´ËÃüÁî£º×î¶àÊÔ 2 ÖÖĞ´·¨£¬Ê§°ÜÁ¢¿Ì×ß HTTP */
+	/* å¤šæ•°å®‰ä¿¡å¯æ—§ AT æ— æ­¤å‘½ä»¤ï¼šæœ€å¤šè¯• 2 ç§å†™æ³•ï¼Œå¤±è´¥ç«‹åˆ»èµ° HTTP */
 	if (ESP8266_SendCmd("AT+CIPSNTPCFG=1,8\r\n", "OK") == 0)
 		configured = 1;
 	else if (ESP8266_SendCmd(
@@ -669,14 +672,14 @@ void ESP8266_SNTP_Init(void)
 	if (configured)
 	{
 		s_sntp_query_ok = 1;
-		/* ÔÙ²¹ NTP ·şÎñÆ÷£»ÓĞµÄ¹Ì¼ş½ÓÊÜ CFG=1,8 µ«Ä¬ÈÏÔ´²»¿É´ï */
+		/* å†è¡¥ NTP æœåŠ¡å™¨ï¼›æœ‰çš„å›ºä»¶æ¥å— CFG=1,8 ä½†é»˜è®¤æºä¸å¯è¾¾ */
 		ESP8266_SendCmd(
 			"AT+CIPSNTPCFG=1,8,\"ntp1.aliyun.com\",\"ntp.tencent.com\",\"cn.ntp.org.cn\"\r\n",
 			"OK");
 		Delay_ms(3000);
 		for (retry = 0; retry < 8; retry++)
 		{
-			/* Ö±½Ó²éÊ±¼ä£¬±ÜÃâ GetTime ÔÚÎ´»º´æÊ±¿Õ×ª */
+			/* ç›´æ¥æŸ¥æ—¶é—´ï¼Œé¿å… GetTime åœ¨æœªç¼“å­˜æ—¶ç©ºè½¬ */
 			ESP8266_Clear();
 			Usart_SendString(USART2, (unsigned char *)"AT+CIPSNTPTIME?\r\n",
 				strlen("AT+CIPSNTPTIME?\r\n"));
@@ -728,17 +731,17 @@ void ESP8266_SNTP_Init(void)
 
 
 /*******************************************************************************
-* º¯ÊıÃû£ºUSART2_IRQHandler
-* ÃèÊö  £º´®¿Ú2ÊÕ·¢ÖĞ¶Ï
-* ÊäÈë  £ºÎŞ
-* Êä³ö  £ºÎŞ
+* å‡½æ•°åï¼šUSART2_IRQHandler
+* æè¿°  ï¼šä¸²å£2æ”¶å‘ä¸­æ–­
+* è¾“å…¥  ï¼šæ— 
+* è¾“å‡º  ï¼šæ— 
 *******************************************************************************/
 void USART2_IRQHandler(void)
 {
 
-	if(USART_GetITStatus(USART2, USART_IT_RXNE) != RESET) //½ÓÊÕÖĞ¶Ï
+	if(USART_GetITStatus(USART2, USART_IT_RXNE) != RESET) //æ¥æ”¶ä¸­æ–­
 	{
-		if(esp8266_cnt >= sizeof(esp8266_buf))	esp8266_cnt = 0; //·ÀÖ¹´®¿Ú±»Ë¢±¬
+		if(esp8266_cnt >= sizeof(esp8266_buf))	esp8266_cnt = 0; //é˜²æ­¢ä¸²å£è¢«åˆ·çˆ†
 		esp8266_buf[esp8266_cnt++] = USART2->DR;
 		
 		USART_ClearFlag(USART2, USART_FLAG_RXNE);

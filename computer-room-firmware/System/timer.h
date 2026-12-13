@@ -5,7 +5,7 @@
 void TIM2_Int_Init(u16 arr, u16 psc);
 void TIM3_Int_Init(u16 arr, u16 psc);
 
-/** 系统毫秒计数（TIM3 1ms 节拍），无符号差值可安全处理溢出 */
+/** 绯荤粺姣璁℃暟锛圱IM3 1ms 鑺傛媿锛夛紝鏃犵鍙峰樊鍊煎彲瀹夊叏澶勭悊婧㈠嚭 */
 uint32_t millis(void);
 
 #endif

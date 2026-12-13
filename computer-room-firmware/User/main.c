@@ -9,11 +9,12 @@
  *							 04. Flame火焰传感器测量火焰。包含模拟输出和数字输出。模拟输出转化为百分比，数字输出为1或0。
  *							 05. Leak漏水/雨滴传感器测量积水。包含模拟输出和数字输出。模拟输出转化为百分比，数字输出为1或0。
  *							 06. 蜂鸣器支持自动报警，兼容高低电平触发方式的蜂鸣器。
- *							 07. 继电器远程反控散热器，兼容高低电平触发方式的继电器。
- *							 08. Led支持远程反控开关灯。
- *							 09. OLED显示屏显示感知层的数据。
- *							 10. ESP8266-01连接Wifi将感知层的数据通过MQTT协议发送给服务器，并接收服务器的反控指令。
- *							 11. 串口和PC通信调试设备。
+ *							 07. 远程反控Led、散热器、加热片、加湿器、除湿风扇，兼容高低电平触发方式的继电器。
+ *							 08. 支持远程反控开关和按键开关控制设备。
+ *							 09. 支持控制设备自动模式与手动模式的切换。
+ *							 10. OLED显示屏显示感知层的数据。
+ *							 11. ESP8266-01连接Wifi将感知层的数据通过MQTT协议发送给服务器，并接收服务器的反控指令。
+ *							 12. 串口和PC通信调试设备。
  *								DHT11   DATA----PB14
  *								        VCC-----3.3V
  *								OLED    SCL-----PB8
@@ -33,22 +34,25 @@
  *								        VCC-----5V
  *								BEEP	  IO------PB12
  *								        VCC-----3.3V
- *								Led relay IN ------PB5
+ *								Led     IN ------PB5
  *								        VCC-----5V
- *								CoolingFan relay IN------PA12
+ *								relay   IN------PA12
  *								        VCC-----5V
  *  							        NO------CoolingFan
  *								        COM-----5V
- *								Heater relay IN----------PB7
- *								Humidifier relay IN------PA11
- *								DehumidifyingFan relay IN-PB15
- *								KEY1    IO------PB10   (勿接 PB1，与 LDR AO 冲突)
- *								KEY2    IO------PB11
- *								        GND-----GND    低电平有效，无锁自复位；KEY1翻LED，KEY2翻散热风扇
- *								KEY3    IO------PA6    Heater
- *								KEY4    IO------PA7    Humidifier
- *								KEY5    IO------PB6    DehumidifyingFan
- *								KEY3-KEY5 buttons connect to GND; active-low, momentary
+ *								relay   IN------PB7
+ *  							        NO------Heater
+ *								relay   IN------PA11
+ *  							        NO------Humidifier
+ *								relay   IN------PB15
+ *  							        NO------DehumidifyingFan
+ *								KEY     低电平有效active-low，momentary无锁自复位
+ *								KEY1    IO------PB10 KEY1翻LED
+ *								KEY2    IO------PB11 KEY2翻散热风扇
+ *								KEY3    IO------PA6  KEY3翻Heater加热器
+ *								KEY4    IO------PA7  KEY3翻Humidifier加湿器
+ *								KEY5    IO------PB6  KEY3翻DehumidifyingFan除湿风扇
+ *								        GND-----GND
  *								Usart1  RXD-----PA9
  *											  TXD-----PA10
  *								        VCC-----5V

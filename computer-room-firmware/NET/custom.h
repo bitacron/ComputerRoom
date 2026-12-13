@@ -3,8 +3,8 @@
 
 #include "stm32f10x.h"
 
-#define Dev_Att_Rep  0  // �����豸���� topic��room/{id}/command��
-#define Dev_Att_Acq  1  // ����Ӧ�� topic��room/{id}/reply��
+#define Dev_Att_Rep  0  // 设备命令主题（room/{id}/command）
+#define Dev_Att_Acq  1  // 设备应答主题（room/{id}/reply）
 
 _Bool MQTT_Client_DevLink(void);                 // 连接 MQTT（含 Last Will）
 void MQTT_Client_SendData(void);                 // 上报传感器/执行器 JSON

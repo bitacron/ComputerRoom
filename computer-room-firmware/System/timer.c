@@ -3,10 +3,10 @@
 volatile uint32_t g_tick_ms = 0;
 
 /**
- * @brief  Í¨ÓÃ¶¨Ê±Æ÷ÖĞ¶Ï³õÊ¼»¯
- * @param  arr ×Ô¶¯ÖØ×°Öµ
- * @param  psc Ô¤·ÖÆµÏµÊı
- * @note   ¶¨Ê±Æ÷Ê±ÖÓÎª 72MHz Ê±£ºTIM3_Int_Init(999, 71) => 1ms
+ * @brief  é€šç”¨å®šæ—¶å™¨ä¸­æ–­åˆå§‹åŒ–
+ * @param  arr è‡ªåŠ¨é‡è£…å€¼
+ * @param  psc é¢„åˆ†é¢‘ç³»æ•°
+ * @note   å®šæ—¶å™¨æ—¶é’Ÿä¸º 72MHz æ—¶ï¼šTIM3_Int_Init(999, 71) => 1ms
  *         72MHz / (71+1) / (999+1) = 1000Hz
  */
 void TIM3_Int_Init(u16 arr, u16 psc)
@@ -38,20 +38,20 @@ void TIM3_IRQHandler(void)
 	if (TIM_GetITStatus(TIM3, TIM_IT_Update) != RESET)
 	{
 		TIM_ClearITPendingBit(TIM3, TIM_IT_Update);
-		g_tick_ms++;	// 1ms ½ÚÅÄ
+		g_tick_ms++;	// 1ms èŠ‚æ‹
 	}
 }
 
-/** @brief ¶ÁÈ¡ÏµÍ³ºÁÃë¼ÆÊı */
+/** @brief è¯»å–ç³»ç»Ÿæ¯«ç§’è®¡æ•° */
 uint32_t millis(void)
 {
 	return g_tick_ms;
 }
 
 /**
- * @brief  TIM2 ÖĞ¶Ï³õÊ¼»¯£¨±¸ÓÃ£©
- * @param  arr ×Ô¶¯ÖØ×°Öµ
- * @param  psc Ô¤·ÖÆµÏµÊı
+ * @brief  TIM2 ä¸­æ–­åˆå§‹åŒ–ï¼ˆå¤‡ç”¨ï¼‰
+ * @param  arr è‡ªåŠ¨é‡è£…å€¼
+ * @param  psc é¢„åˆ†é¢‘ç³»æ•°
  */
 void TIM2_Int_Init(u16 arr, u16 psc)
 {

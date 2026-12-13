@@ -3,15 +3,15 @@
 #define __BEEP_H	 
 #include "sys.h"
 
-// ¸ù¾İÓ²¼şÊµ¼Ê½ÓÏß¶¨ÒåÓĞĞ§µçÆ½£¨1£º¸ßµçÆ½´¥·¢£»0£ºµÍµçÆ½´¥·¢£©
-#define BEEP_ON_LEVEL  0   // µ±Ç°ÎªµÍµçÆ½ÓĞĞ§£¨Ïì£©£»Èô¸ßµçÆ½ÏìÔò¸ÄÎª 1
+// æ ¹æ®ç¡¬ä»¶å®é™…æ¥çº¿å®šä¹‰æœ‰æ•ˆç”µå¹³ï¼ˆ1ï¼šé«˜ç”µå¹³è§¦å‘ï¼›0ï¼šä½ç”µå¹³è§¦å‘ï¼‰
+#define BEEP_ON_LEVEL  0   // å½“å‰ä¸ºä½ç”µå¹³æœ‰æ•ˆï¼ˆå“ï¼‰ï¼›è‹¥é«˜ç”µå¹³å“åˆ™æ”¹ä¸º 1
 
-#define BEEP   PBout(12)   // ±£ÁôÖ±½Ó²Ù×÷·½Ê½£¬µ«ÍÆ¼öÊ¹ÓÃÏÂ·½º¯Êı
+#define BEEP   PBout(12)   // ä¿ç•™ç›´æ¥æ“ä½œæ–¹å¼ï¼Œä½†æ¨èä½¿ç”¨ä¸‹æ–¹å‡½æ•°
 
-void Beep_Init(void);      // ³õÊ¼»¯
-void Beep_On(void);        // ´ò¿ª·äÃùÆ÷
-void Beep_Off(void);       // ¹Ø±Õ·äÃùÆ÷
-void Beep_Toggle(void);    // ·­×ª·äÃùÆ÷×´Ì¬£¨ÓÃÓÚÌáÊ¾ÒôµÈ£©
-void Beep_ShortBeep(uint16_t duration_ms); // ·äÃùÆ÷¶ÌÃù
-uint8_t Beep_GetState(void);   // ·äÃùÆ÷±¨¾¯×´Ì¬£º·µ»Ø 1-Ïì£¬0-²»Ïì
+void Beep_Init(void);      // åˆå§‹åŒ–
+void Beep_On(void);        // æ‰“å¼€èœ‚é¸£å™¨
+void Beep_Off(void);       // å…³é—­èœ‚é¸£å™¨
+void Beep_Toggle(void);    // ç¿»è½¬èœ‚é¸£å™¨çŠ¶æ€ï¼ˆç”¨äºæç¤ºéŸ³ç­‰ï¼‰
+void Beep_ShortBeep(uint16_t duration_ms); // èœ‚é¸£å™¨çŸ­é¸£
+uint8_t Beep_GetState(void);   // èœ‚é¸£å™¨æŠ¥è­¦çŠ¶æ€ï¼šè¿”å› 1-å“ï¼Œ0-ä¸å“
 #endif

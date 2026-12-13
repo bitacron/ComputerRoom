@@ -1,18 +1,18 @@
-// ?????????
+// STM32 标准外设库
 #include "stm32f10x.h"
 
-// ???????
+// ESP8266 网络驱动
 #include "esp8266.h"
 
-// ???????
+// MQTT 客户端接口与协议封装
 #include "custom.h"
 #include "mqttkit.h"
 
-// ???????
+// 串口调试与延时支持
 #include "usart.h"
 #include "delay.h"
 
-// C ??
+// C 标准库
 #include <string.h>
 #include <stdio.h>
 #include "cJSON.h"
@@ -29,14 +29,14 @@
 extern unsigned char esp8266_buf[2048];
 
 /*******************************************************************************
-* ????????MQTT_Client_DevLink
-* ????  ?????? MQTT ????????CONNECT ???? Last Will??????????? online:0??
-* ????  ????
-* ???  ??0-?????1-???
+* 函数名：MQTT_Client_DevLink
+* 描述  ：连接 MQTT 服务器。CONNECT 报文携带遗嘱消息，异常断线时由服务器发布 online:0。
+* 输入  ：无
+* 输出  ：0-连接成功，1-连接失败
 *******************************************************************************/
 _Bool MQTT_Client_DevLink(void)
 {
-	MQTT_PACKET_STRUCTURE mqttPacket = {NULL, 0, 0, 0};	// ?????
+	MQTT_PACKET_STRUCTURE mqttPacket = {NULL, 0, 0, 0};	// MQTT 报文缓冲区
 	unsigned char *dataPtr;
 	char will_topic[48];
 	_Bool status = 1;
@@ -45,31 +45,38 @@ _Bool MQTT_Client_DevLink(void)
 		"Mqtt_Client_DevLink----USERNAME: %s,	PASSWORD: %s,	DEVICEID:%s	--- connecting....\r\n",
 		MQTT_USERNAME, MQTT_PASSWORD, DEVICEID);
 	sprintf(will_topic, "room/%s/status", DEVICEID);
-	/* CONNECT Last Will?????????? broker ???? online:0 */
+	/* CONNECT 报文携带遗嘱，设备异常断线后由服务器保留发布 online:0。 */
 	if (MQTT_PacketConnect(MQTT_USERNAME, MQTT_PASSWORD, DEVICEID, MQTT_KEEP_ALIVE, 1, MQTT_QOS_LEVEL0,
 						will_topic, MQTT_WILL_MSG, 1, &mqttPacket) == 0)
 	{
-		ESP8266_SendData(mqttPacket._data, mqttPacket._len);	// ?????????
+		ESP8266_SendData(mqttPacket._data, mqttPacket._len);	// 发送 MQTT CONNECT 报文
 
-		dataPtr = ESP8266_GetIPD(250);	// ??? CONNACK
+		dataPtr = ESP8266_GetIPD(250);	// 等待 CONNACK
 		if (dataPtr != NULL)
 		{
 			if (MQTT_UnPacketRecv(dataPtr) == MQTT_PKT_CONNACK)
 			{
 				switch (MQTT_UnPacketConnectAck(dataPtr))
 				{
-					case 0: UsartPrintf(USART_DEBUG, "Tips:	??????\r\n"); status = 0; break;
-					case 1: UsartPrintf(USART_DEBUG, "WARN:	???????????????\r\n"); break;
-					case 2: UsartPrintf(USART_DEBUG, "WARN:	????????????? clientId\r\n"); break;
-					case 3: UsartPrintf(USART_DEBUG, "WARN:	????????????????????\r\n"); break;
-					case 4: UsartPrintf(USART_DEBUG, "WARN:	??????????????????????\r\n"); break;
-					case 5: UsartPrintf(USART_DEBUG, "WARN:	?????????????(?? token ???)\r\n"); break;
-					default: UsartPrintf(USART_DEBUG, "ERR:	???????????????\r\n"); break;
+					  // 连接成功
+						case 0: UsartPrintf(USART_DEBUG, "Tips:\tMQTT connection accepted\r\n"); status = 0; break;
+					  // 协议版本不受支持
+						case 1: UsartPrintf(USART_DEBUG, "WARN:\tMQTT connection refused: Unacceptable protocol version\r\n"); break;
+					  // 客户端标识符被拒绝
+						case 2: UsartPrintf(USART_DEBUG, "WARN:\tMQTT connection refused: Client ID rejected\r\n"); break;
+					  // 	服务器不可用
+						case 3: UsartPrintf(USART_DEBUG, "WARN:\tMQTT connection refused: Server unavailable\r\n"); break;
+					  // 用户名或密码错误
+						case 4: UsartPrintf(USART_DEBUG, "WARN:\tMQTT connection refused: Bad username or password\r\n"); break;
+					  // 	未获授权
+						case 5: UsartPrintf(USART_DEBUG, "WARN:\tMQTT connection refused: Not authorized\r\n"); break;
+					  // 未知的 MQTT 连接响应
+						default: UsartPrintf(USART_DEBUG, "ERR:\tInvalid or unknown MQTT CONNACK response\r\n"); break;
 				}
 			}
 		}
 
-		MQTT_DeleteBuffer(&mqttPacket);	// ??????????
+		MQTT_DeleteBuffer(&mqttPacket);	// 释放 MQTT 报文缓冲区
 	}
 	else
 	{
@@ -104,16 +111,16 @@ static int pending_ack_val;
 static int pending_ack_result;
 
 /*******************************************************************************
-* ????????MQTT_Client_FillBuf
-* ????  ???????? JSON???????? measureTime??????????? 0000-00-00 00:00:00??
-* ????  ??buf-????????????????? 320 ????
-* ???  ??payload ??????
+* 函数名：MQTT_Client_FillBuf
+* 描述  ：生成设备状态 JSON；无法取得时间时，measureTime 使用 0000-00-00 00:00:00。
+* 输入  ：buf-输出缓冲区，调用方应保证容量不少于 512 字节
+* 输出  ：JSON 数据长度
 *******************************************************************************/
 unsigned short MQTT_Client_FillBuf(char *buf)
 {
 	char measure_time[24];
 
-	/* ???? measureTime?????????/??????????????????? */
+	/* 获取测量时间；校时失败时使用明确的占位时间。 */
 	if (ESP8266_GetTime(measure_time, sizeof(measure_time)) != 0)
 	{
 		snprintf(measure_time, sizeof(measure_time), "0000-00-00 00:00:00");
@@ -131,10 +138,10 @@ unsigned short MQTT_Client_FillBuf(char *buf)
 }
 
 /*******************************************************************************
-* ????????MQTT_Client_SendData
-* ????  ???? room/{id}/report ??????????????????????
-* ????  ????
-* ???  ????
+* 函数名：MQTT_Client_SendData
+* 描述  ：向 room/{id}/report 主题上报传感器数据和执行器状态
+* 输入  ：无
+* 输出  ：无
 *******************************************************************************/
 void MQTT_Client_SendData(void)
 {
@@ -151,14 +158,14 @@ void MQTT_Client_SendData(void)
 	UsartPrintf(USART_DEBUG, "topic=%s, len=%u, mode=%u\r\n", topic, (unsigned int)body_len, (unsigned int)Control_GetMode());
 	if (body_len)
 	{
-		if (MQTT_PacketSaveData(topic, body_len, NULL, 5, &mqttPacket) == 0)	// ?? PUBLISH ??
+		if (MQTT_PacketSaveData(topic, body_len, NULL, 5, &mqttPacket) == 0)	// 生成 PUBLISH 报文头
 		{
 			for (; i < body_len; i++)
 			{
 				mqttPacket._data[mqttPacket._len++] = buf[i];
 			}
 			UsartPrintf(USART_DEBUG, "ESP8266_SendData\r\n");
-			ESP8266_SendData(mqttPacket._data, mqttPacket._len);	// ?? ESP8266 ????
+			ESP8266_SendData(mqttPacket._data, mqttPacket._len);	// 通过 ESP8266 发送报文
 			MQTT_DeleteBuffer(&mqttPacket);
 		}
 		else
@@ -169,10 +176,10 @@ void MQTT_Client_SendData(void)
 }
 
 /*******************************************************************************
-* ????????MQTT_Client_SendOnline
-* ????  ???????????????????????????????????????????? report ????
-* ????  ????
-* ???  ????
+* 函数名：MQTT_Client_SendOnline
+* 描述  ：向设备状态主题发布上线消息，并保留该消息供新订阅者获取
+* 输入  ：无
+* 输出  ：无
 *******************************************************************************/
 void MQTT_Client_SendOnline(void)
 {
@@ -190,7 +197,7 @@ void MQTT_Client_SendOnline(void)
 
 	if (body_len > 0 && body_len < (short)sizeof(buf))
 	{
-		/* retain=1????????????????????? online:0 */
+		/* retain=1：保留在线状态；异常断线时由遗嘱消息覆盖为 online:0。 */
 		if (MQTT_PacketPublish(MQTT_PUBLISH_ID, topic, buf, (uint32)body_len,
 				MQTT_QOS_LEVEL0, 1, 1, &mqttPacket) == 0)
 		{
@@ -205,10 +212,10 @@ void MQTT_Client_SendOnline(void)
 }
 
 /*******************************************************************************
-* ????????MQTT_Client_Publish
-* ????  ?????????? topic/???
-* ????  ??topic-????msg-???????
-* ???  ????
+* 函数名：MQTT_Client_Publish
+* 描述  ：向指定主题发布消息
+* 输入  ：topic-目标主题，msg-消息内容
+* 输出  ：无
 *******************************************************************************/
 void MQTT_Client_Publish(const char *topic, const char *msg)
 {
@@ -222,10 +229,10 @@ void MQTT_Client_Publish(const char *topic, const char *msg)
 }
 
 /*******************************************************************************
-* ????????MQTT_Client_Subscribe
-* ????  ??????????????? topic
-* ????  ??Sub-Dev_Att_Rep ???? command??Dev_Att_Acq ???? reply
-* ???  ????
+* 函数名：MQTT_Client_Subscribe
+* 描述  ：根据订阅类型生成并订阅对应主题
+* 输入  ：Sub-Dev_Att_Rep 订阅 command；Dev_Att_Acq 订阅 reply
+* 输出  ：无
 *******************************************************************************/
 void MQTT_Client_Subscribe(u8 Sub)
 {
@@ -249,16 +256,16 @@ void MQTT_Client_Subscribe(u8 Sub)
 
 	if (MQTT_PacketSubscribe(MQTT_SUBSCRIBE_ID, MQTT_QOS_LEVEL0, &topic, 1, &mqtt_packet) == 0)
 	{
-		ESP8266_SendData(mqtt_packet._data, mqtt_packet._len);	// ???????????
+		ESP8266_SendData(mqtt_packet._data, mqtt_packet._len);	// 发送 MQTT SUBSCRIBE 报文
 		MQTT_DeleteBuffer(&mqtt_packet);
 	}
 }
 
 /*******************************************************************************
-* ????????MQTT_Client_RevPro
-* ????  ?????? MQTT ?????????????????coolingFan/led???????
-* ????  ??cmd-ESP8266 ????? MQTT ????????
-* ???  ????
+* 函数名：MQTT_Client_RevPro
+* 描述  ：解析下行 MQTT 命令，控制设备并将执行结果加入待发送应答
+* 输入  ：cmd-ESP8266 接收到的 MQTT 报文
+* 输出  ：无
 *******************************************************************************/
 static void MQTT_Client_SendCmdAck(const char *cmd_id, const char *act, int val, int result)
 {
@@ -322,8 +329,8 @@ void MQTT_Client_RevPro(unsigned char *cmd)
 
 	switch (type)
 	{
-		case MQTT_PKT_CMD:	// ????????
-			result = MQTT_UnPacketCmd(cmd, &cmdid_topic, &req_payload, &req_len);	// ??? topic ???????
+		case MQTT_PKT_CMD:	// 收到下行命令
+			result = MQTT_UnPacketCmd(cmd, &cmdid_topic, &req_payload, &req_len);	// 解析主题和命令载荷
 
 			if (result == 0)
 			{
@@ -475,7 +482,7 @@ void MQTT_Client_RevPro(unsigned char *cmd)
 			}
 			break;
 
-		case MQTT_PKT_PUBACK:	// PUBLISH ?? Ack
+		case MQTT_PKT_PUBACK:	// PUBLISH 报文的确认应答
 			if (MQTT_UnPacketPublishAck(cmd) == 0)
 				UsartPrintf(USART_DEBUG, "Tips:	MQTT Publish Send OK\r\n");
 			break;
@@ -486,7 +493,7 @@ void MQTT_Client_RevPro(unsigned char *cmd)
 			break;
 	}
 
-	ESP8266_Clear();	// ?????????
+	ESP8266_Clear();	// 清空 ESP8266 接收缓冲区
 
 	if (type == MQTT_PKT_CMD || type == MQTT_PKT_PUBLISH)
 	{

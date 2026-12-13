@@ -8,10 +8,10 @@
 #define CMD_TOPIC_PREFIX		"command"
 
 /*******************************************************************************
-* º¯ÊıÃû£ºMQTT_NewBuffer
-* ÃèÊö  £ºÎª MQTT Ğ­Òé°üÉêÇë/°ó¶¨ÄÚ´æ»º³å
-* ÊäÈë  £ºmqttPacket-°ü½á¹¹Ìå£¬size-ĞèÒªµÄ×Ö½ÚÊı
-* Êä³ö  £ºÎŞ
+* å‡½æ•°åï¼šMQTT_NewBuffer
+* æè¿°  ï¼šä¸º MQTT åè®®åŒ…ç”³è¯·/ç»‘å®šå†…å­˜ç¼“å†²
+* è¾“å…¥  ï¼šmqttPacket-åŒ…ç»“æ„ä½“ï¼Œsize-éœ€è¦çš„å­—èŠ‚æ•°
+* è¾“å‡º  ï¼šæ— 
 *******************************************************************************/
 void MQTT_NewBuffer(MQTT_PACKET_STRUCTURE *mqttPacket, uint32 size)
 {
@@ -47,10 +47,10 @@ void MQTT_NewBuffer(MQTT_PACKET_STRUCTURE *mqttPacket, uint32 size)
 }
 
 /*******************************************************************************
-* º¯ÊıÃû£ºMQTT_DeleteBuffer
-* ÃèÊö  £ºÊÍ·Å MQTT Ğ­Òé°üÕ¼ÓÃµÄ¶¯Ì¬ÄÚ´æ
-* ÊäÈë  £ºmqttPacket-°ü½á¹¹Ìå
-* Êä³ö  £ºÎŞ
+* å‡½æ•°åï¼šMQTT_DeleteBuffer
+* æè¿°  ï¼šé‡Šæ”¾ MQTT åè®®åŒ…å ç”¨çš„åŠ¨æ€å†…å­˜
+* è¾“å…¥  ï¼šmqttPacket-åŒ…ç»“æ„ä½“
+* è¾“å‡º  ï¼šæ— 
 *******************************************************************************/
 void MQTT_DeleteBuffer(MQTT_PACKET_STRUCTURE *mqttPacket)
 {
@@ -66,10 +66,10 @@ void MQTT_DeleteBuffer(MQTT_PACKET_STRUCTURE *mqttPacket)
 }
 
 /*******************************************************************************
-* º¯ÊıÃû£ºMQTT_DumpLength
-* ÃèÊö  £º½«Ê£Óà³¤¶È±àÂëÎª MQTT ¿É±ä³¤¶È×Ö¶Î
-* ÊäÈë  £ºlen-³¤¶ÈÖµ£¬buf-Êä³ö»º³å
-* Êä³ö  £ºĞ´Èë×Ö½ÚÊı£¬Ê§°Ü·µ»Ø -1
+* å‡½æ•°åï¼šMQTT_DumpLength
+* æè¿°  ï¼šå°†å‰©ä½™é•¿åº¦ç¼–ç ä¸º MQTT å¯å˜é•¿åº¦å­—æ®µ
+* è¾“å…¥  ï¼šlen-é•¿åº¦å€¼ï¼Œbuf-è¾“å‡ºç¼“å†²
+* è¾“å‡º  ï¼šå†™å…¥å­—èŠ‚æ•°ï¼Œå¤±è´¥è¿”å› -1
 *******************************************************************************/
 int32 MQTT_DumpLength(size_t len, uint8 *buf)
 {
@@ -95,10 +95,10 @@ int32 MQTT_DumpLength(size_t len, uint8 *buf)
 }
 
 /*******************************************************************************
-* º¯ÊıÃû£ºMQTT_ReadLength
-* ÃèÊö  £º´Ó MQTT Á÷ÖĞ½âÎö¿É±äÊ£Óà³¤¶È
-* ÊäÈë  £ºstream-Êı¾İÁ÷£¬size-¿É¶Á³¤¶È£¬len-½âÎö½á¹ûÊä³ö
-* Êä³ö  £º³¤¶È×Ö¶ÎÕ¼ÓÃµÄ×Ö½ÚÊı£¬Ê§°Ü·µ»Ø -1
+* å‡½æ•°åï¼šMQTT_ReadLength
+* æè¿°  ï¼šä» MQTT æµä¸­è§£æå¯å˜å‰©ä½™é•¿åº¦
+* è¾“å…¥  ï¼šstream-æ•°æ®æµï¼Œsize-å¯è¯»é•¿åº¦ï¼Œlen-è§£æç»“æœè¾“å‡º
+* è¾“å‡º  ï¼šé•¿åº¦å­—æ®µå ç”¨çš„å­—èŠ‚æ•°ï¼Œå¤±è´¥è¿”å› -1
 *******************************************************************************/
 int32 MQTT_ReadLength(const uint8 *stream, int32 size, uint32 *len)
 {
@@ -129,16 +129,16 @@ int32 MQTT_ReadLength(const uint8 *stream, int32 size, uint32 *len)
 }
 
 /*******************************************************************************
-* º¯ÊıÃû£ºMQTT_UnPacketRecv
-* ÃèÊö  £ºMQTTÊı¾İ½ÓÊÕÀàĞÍÅĞ¶Ï
-* ÊäÈë  £ºdataPtr£º½ÓÊÕµÄÊı¾İÖ¸Õë
-* Êä³ö  £º0-³É¹¦ ÆäËû-Ê§°ÜÔ­Òò
+* å‡½æ•°åï¼šMQTT_UnPacketRecv
+* æè¿°  ï¼šMQTTæ•°æ®æ¥æ”¶ç±»å‹åˆ¤æ–­
+* è¾“å…¥  ï¼šdataPtrï¼šæ¥æ”¶çš„æ•°æ®æŒ‡é’ˆ
+* è¾“å‡º  ï¼š0-æˆåŠŸ å…¶ä»–-å¤±è´¥åŸå› 
 *******************************************************************************/
 uint8 MQTT_UnPacketRecv(uint8 *dataPtr)
 {
 	
 	uint8 status = 255;
-	uint8 type = dataPtr[0] >> 4;				//ÀàĞÍ¼ì²é
+	uint8 type = dataPtr[0] >> 4;				//ç±»å‹æ£€æŸ¥
 	
 	if(type < 1 || type > 14)
 		return status;
@@ -162,14 +162,14 @@ uint8 MQTT_UnPacketRecv(uint8 *dataPtr)
 		
 		UsartPrintf(USART_DEBUG, "the topic is ");
 		for(int i = 0; i < topic_len && i < 50; i++) {
-			if(msgPtr[2 + i] >= 0x20 && msgPtr[2 + i] <= 0x7E) // ¿É´òÓ¡×Ö·û
+			if(msgPtr[2 + i] >= 0x20 && msgPtr[2 + i] <= 0x7E) // å¯æ‰“å°å­—ç¬¦
 				UsartPrintf(USART_DEBUG, "%c", msgPtr[2 + i]);
 			else
 				UsartPrintf(USART_DEBUG, "[%02X]", msgPtr[2 + i]);
 		}
 		UsartPrintf(USART_DEBUG, "\r\n");
 
-		if(strstr((int8 *)msgPtr + 2, CMD_TOPIC_PREFIX) != NULL)	//Èç¹ûÊÇÃüÁîÏÂ·¢
+		if(strstr((int8 *)msgPtr + 2, CMD_TOPIC_PREFIX) != NULL)	//å¦‚æœæ˜¯å‘½ä»¤ä¸‹å‘
 		{
 			status = MQTT_PKT_CMD;
 			UsartPrintf(USART_DEBUG, "status is MQTT_PKT_CMD \r\n");
@@ -187,10 +187,10 @@ uint8 MQTT_UnPacketRecv(uint8 *dataPtr)
 }
 
 /*******************************************************************************
-* º¯ÊıÃû£ºMQTT_PacketConnect
-* ÃèÊö  £ºÁ¬½ÓÏûÏ¢×é°ü
-* ÊäÈë  £ºuser£ºÓÃ»§Ãû£º²úÆ·ID password£ºÃÜÂë£º¼øÈ¨ĞÅÏ¢»òapikey devid£ºÉè±¸ID cTime£ºÁ¬½Ó±£³ÖÊ±¼ä clean_session£ºÀëÏßÏûÏ¢Çå³ı±êÖ¾ qos£ºÖØ·¢±êÖ¾ will_topic£ºÒì³£ÀëÏßtopic will_msg£ºÒì³£ÀëÏßÏûÏ¢ will_retain£ºÏûÏ¢ÍÆËÍ±êÖ¾ mqttPacket£º°üÖ¸Õë
-* Êä³ö  £º0-³É¹¦ ÆäËû-Ê§°Ü
+* å‡½æ•°åï¼šMQTT_PacketConnect
+* æè¿°  ï¼šè¿æ¥æ¶ˆæ¯ç»„åŒ…
+* è¾“å…¥  ï¼šuserï¼šç”¨æˆ·åï¼šäº§å“ID passwordï¼šå¯†ç ï¼šé‰´æƒä¿¡æ¯æˆ–apikey devidï¼šè®¾å¤‡ID cTimeï¼šè¿æ¥ä¿æŒæ—¶é—´ clean_sessionï¼šç¦»çº¿æ¶ˆæ¯æ¸…é™¤æ ‡å¿— qosï¼šé‡å‘æ ‡å¿— will_topicï¼šå¼‚å¸¸ç¦»çº¿topic will_msgï¼šå¼‚å¸¸ç¦»çº¿æ¶ˆæ¯ will_retainï¼šæ¶ˆæ¯æ¨é€æ ‡å¿— mqttPacketï¼šåŒ…æŒ‡é’ˆ
+* è¾“å‡º  ï¼š0-æˆåŠŸ å…¶ä»–-å¤±è´¥
 *******************************************************************************/
 uint8 MQTT_PacketConnect(const int8 *user, const int8 *password, const int8 *devid,
 						uint16 cTime, uint1 clean_session, uint1 qos,
@@ -208,13 +208,13 @@ uint8 MQTT_PacketConnect(const int8 *user, const int8 *password, const int8 *dev
 	
 	total_len += devid_len + 2;
 	
-	//¶ÏÏßºó£¬ÊÇ·ñÇåÀíÀëÏßÏûÏ¢£º1-ÇåÀí	0-²»ÇåÀí--------------------------------------------
+	//æ–­çº¿åï¼Œæ˜¯å¦æ¸…ç†ç¦»çº¿æ¶ˆæ¯ï¼š1-æ¸…ç†	0-ä¸æ¸…ç†--------------------------------------------
 	if(clean_session)
 	{
 		flags |= MQTT_CONNECT_CLEAN_SESSION;
 	}
 	
-	//Òì³£µôÏßÇé¿öÏÂ£¬·şÎñÆ÷·¢²¼µÄtopic------------------------------------------------------
+	//å¼‚å¸¸æ‰çº¿æƒ…å†µä¸‹ï¼ŒæœåŠ¡å™¨å‘å¸ƒçš„topic------------------------------------------------------
 	if(will_topic)
 	{
 		flags |= MQTT_CONNECT_WILL_FLAG;
@@ -222,32 +222,32 @@ uint8 MQTT_PacketConnect(const int8 *user, const int8 *password, const int8 *dev
 		total_len += 4 + will_topic_len + strlen(will_msg);
 	}
 	
-	//qos¼¶±ğ--Ö÷ÒªÓÃÓÚPUBLISH£¨·¢²¼Ì¬£©ÏûÏ¢µÄ£¬±£Ö¤ÏûÏ¢´«µİµÄ´ÎÊı-----------------------------
+	//qosçº§åˆ«--ä¸»è¦ç”¨äºPUBLISHï¼ˆå‘å¸ƒæ€ï¼‰æ¶ˆæ¯çš„ï¼Œä¿è¯æ¶ˆæ¯ä¼ é€’çš„æ¬¡æ•°-----------------------------
 	switch((unsigned char)qos)
 	{
 		case MQTT_QOS_LEVEL0:
-			flags |= MQTT_CONNECT_WILL_QOS0;							//×î¶àÒ»´Î
+			flags |= MQTT_CONNECT_WILL_QOS0;							//æœ€å¤šä¸€æ¬¡
 		break;
 		
 		case MQTT_QOS_LEVEL1:
-			flags |= (MQTT_CONNECT_WILL_FLAG | MQTT_CONNECT_WILL_QOS1);	//×îÉÙÒ»´Î
+			flags |= (MQTT_CONNECT_WILL_FLAG | MQTT_CONNECT_WILL_QOS1);	//æœ€å°‘ä¸€æ¬¡
 		break;
 		
 		case MQTT_QOS_LEVEL2:
-			flags |= (MQTT_CONNECT_WILL_FLAG | MQTT_CONNECT_WILL_QOS2);	//Ö»ÓĞÒ»´Î
+			flags |= (MQTT_CONNECT_WILL_FLAG | MQTT_CONNECT_WILL_QOS2);	//åªæœ‰ä¸€æ¬¡
 		break;
 		
 		default:
 		return 2;
 	}
 	
-	//Ö÷ÒªÓÃÓÚPUBLISH(·¢²¼Ì¬)µÄÏûÏ¢£¬±íÊ¾·şÎñÆ÷Òª±£ÁôÕâ´ÎÍÆËÍµÄĞÅÏ¢£¬Èç¹ûÓĞĞÂµÄ¶©ÔÄÕß³öÏÖ£¬¾Í°ÑÕâÏûÏ¢ÍÆËÍ¸øËü¡£Èç¹û²»ÉèÄÇÃ´ÍÆËÍÖÁµ±Ç°¶©ÔÄµÄ¾ÍÊÍ·ÅÁË
+	//ä¸»è¦ç”¨äºPUBLISH(å‘å¸ƒæ€)çš„æ¶ˆæ¯ï¼Œè¡¨ç¤ºæœåŠ¡å™¨è¦ä¿ç•™è¿™æ¬¡æ¨é€çš„ä¿¡æ¯ï¼Œå¦‚æœæœ‰æ–°çš„è®¢é˜…è€…å‡ºç°ï¼Œå°±æŠŠè¿™æ¶ˆæ¯æ¨é€ç»™å®ƒã€‚å¦‚æœä¸è®¾é‚£ä¹ˆæ¨é€è‡³å½“å‰è®¢é˜…çš„å°±é‡Šæ”¾äº†
 	if(will_retain)
 	{
 		flags |= (MQTT_CONNECT_WILL_FLAG | MQTT_CONNECT_WILL_RETAIN);
 	}
 	
-	//ÕËºÅÎª¿Õ ÃÜÂëÎª¿Õ---------------------------------------------------------------------
+	//è´¦å·ä¸ºç©º å¯†ç ä¸ºç©º---------------------------------------------------------------------
 	if(!user || !password)
 	{
 		return 3;
@@ -256,19 +256,19 @@ uint8 MQTT_PacketConnect(const int8 *user, const int8 *password, const int8 *dev
 	
 	total_len += strlen(user) + strlen(password) + 4;
 	
-	//·ÖÅäÄÚ´æ-----------------------------------------------------------------------------
+	//åˆ†é…å†…å­˜-----------------------------------------------------------------------------
 	MQTT_NewBuffer(mqttPacket, total_len);
 	if(mqttPacket->_data == NULL)
 		return 4;
 	
 	memset(mqttPacket->_data, 0, total_len);
 	
-/*************************************¹Ì¶¨Í·²¿***********************************************/
+/*************************************å›ºå®šå¤´éƒ¨***********************************************/
 	
-	//¹Ì¶¨Í·²¿----------------------Á¬½ÓÇëÇóÀàĞÍ---------------------------------------------
+	//å›ºå®šå¤´éƒ¨----------------------è¿æ¥è¯·æ±‚ç±»å‹---------------------------------------------
 	mqttPacket->_data[mqttPacket->_len++] = MQTT_PKT_CONNECT << 4;
 	
-	//¹Ì¶¨Í·²¿----------------------Ê£Óà³¤¶ÈÖµ-----------------------------------------------
+	//å›ºå®šå¤´éƒ¨----------------------å‰©ä½™é•¿åº¦å€¼-----------------------------------------------
 	len = MQTT_DumpLength(total_len - 5, mqttPacket->_data + mqttPacket->_len);
 	if(len < 0)
 	{
@@ -278,9 +278,9 @@ uint8 MQTT_PacketConnect(const int8 *user, const int8 *password, const int8 *dev
 	else
 		mqttPacket->_len += len;
 	
-/*************************************¿É±äÍ·²¿***********************************************/
+/*************************************å¯å˜å¤´éƒ¨***********************************************/
 	
-	//¿É±äÍ·²¿----------------------Ğ­ÒéÃû³¤¶È ºÍ Ğ­ÒéÃû--------------------------------------
+	//å¯å˜å¤´éƒ¨----------------------åè®®åé•¿åº¦ å’Œ åè®®å--------------------------------------
 	mqttPacket->_data[mqttPacket->_len++] = 0;
 	mqttPacket->_data[mqttPacket->_len++] = 4;
 	mqttPacket->_data[mqttPacket->_len++] = 'M';
@@ -288,26 +288,26 @@ uint8 MQTT_PacketConnect(const int8 *user, const int8 *password, const int8 *dev
 	mqttPacket->_data[mqttPacket->_len++] = 'T';
 	mqttPacket->_data[mqttPacket->_len++] = 'T';
 	
-	//¿É±äÍ·²¿----------------------protocol level 4-----------------------------------------
+	//å¯å˜å¤´éƒ¨----------------------protocol level 4-----------------------------------------
 	mqttPacket->_data[mqttPacket->_len++] = 4;
 	
-	//¿É±äÍ·²¿----------------------Á¬½Ó±êÖ¾(¸Ãº¯Êı¿ªÍ·´¦ÀíµÄÊı¾İ)-----------------------------
+	//å¯å˜å¤´éƒ¨----------------------è¿æ¥æ ‡å¿—(è¯¥å‡½æ•°å¼€å¤´å¤„ç†çš„æ•°æ®)-----------------------------
     mqttPacket->_data[mqttPacket->_len++] = flags;
 	
-	//¿É±äÍ·²¿----------------------±£³ÖÁ¬½ÓµÄÊ±¼ä(Ãë)----------------------------------------
+	//å¯å˜å¤´éƒ¨----------------------ä¿æŒè¿æ¥çš„æ—¶é—´(ç§’)----------------------------------------
 	mqttPacket->_data[mqttPacket->_len++] = MOSQ_MSB(cTime);
 	mqttPacket->_data[mqttPacket->_len++] = MOSQ_LSB(cTime);
 	 
-/*************************************ÏûÏ¢Ìå************************************************/
+/*************************************æ¶ˆæ¯ä½“************************************************/
 
-	//ÏûÏ¢Ìå----------------------------devid³¤¶È¡¢devid-------------------------------------
+	//æ¶ˆæ¯ä½“----------------------------devidé•¿åº¦ã€devid-------------------------------------
 	mqttPacket->_data[mqttPacket->_len++] = MOSQ_MSB(devid_len);
 	mqttPacket->_data[mqttPacket->_len++] = MOSQ_LSB(devid_len);
 	
 	strncat((int8 *)mqttPacket->_data + mqttPacket->_len, devid, devid_len);
 	mqttPacket->_len += devid_len;
 	
-	//ÏûÏ¢Ìå----------------------------will_flag ºÍ will_msg---------------------------------
+	//æ¶ˆæ¯ä½“----------------------------will_flag å’Œ will_msg---------------------------------
 	if(flags & MQTT_CONNECT_WILL_FLAG)
 	{
 		unsigned short mLen = 0;
@@ -328,7 +328,7 @@ uint8 MQTT_PacketConnect(const int8 *user, const int8 *password, const int8 *dev
 		mqttPacket->_len += mLen;
 	}
 	
-	//ÏûÏ¢Ìå----------------------------use---------------------------------------------------
+	//æ¶ˆæ¯ä½“----------------------------use---------------------------------------------------
 	if(flags & MQTT_CONNECT_USER_NAME)
 	{
 		unsigned short user_len = strlen(user);
@@ -339,7 +339,7 @@ uint8 MQTT_PacketConnect(const int8 *user, const int8 *password, const int8 *dev
 		mqttPacket->_len += user_len;
 	}
 
-	//ÏûÏ¢Ìå----------------------------password----------------------------------------------
+	//æ¶ˆæ¯ä½“----------------------------password----------------------------------------------
 	if(flags & MQTT_CONNECT_PASSORD)
 	{
 		unsigned short psw_len = strlen(password);
@@ -355,10 +355,10 @@ uint8 MQTT_PacketConnect(const int8 *user, const int8 *password, const int8 *dev
 }
 
 /*******************************************************************************
-* º¯ÊıÃû£ºMQTT_PacketDisConnect
-* ÃèÊö  £º¶Ï¿ªÁ¬½ÓÏûÏ¢×é°ü
-* ÊäÈë  £ºmqttPacket£º°üÖ¸Õë
-* Êä³ö  £º0-³É¹¦ 1-Ê§°Ü
+* å‡½æ•°åï¼šMQTT_PacketDisConnect
+* æè¿°  ï¼šæ–­å¼€è¿æ¥æ¶ˆæ¯ç»„åŒ…
+* è¾“å…¥  ï¼šmqttPacketï¼šåŒ…æŒ‡é’ˆ
+* è¾“å‡º  ï¼š0-æˆåŠŸ 1-å¤±è´¥
 *******************************************************************************/
 uint1 MQTT_PacketDisConnect(MQTT_PACKET_STRUCTURE *mqttPacket)
 {
@@ -367,12 +367,12 @@ uint1 MQTT_PacketDisConnect(MQTT_PACKET_STRUCTURE *mqttPacket)
 	if(mqttPacket->_data == NULL)
 		return 1;
 	
-/*************************************¹Ì¶¨Í·²¿***********************************************/
+/*************************************å›ºå®šå¤´éƒ¨***********************************************/
 	
-	//¹Ì¶¨Í·²¿----------------------Í·²¿ÏûÏ¢-------------------------------------------------
+	//å›ºå®šå¤´éƒ¨----------------------å¤´éƒ¨æ¶ˆæ¯-------------------------------------------------
 	mqttPacket->_data[mqttPacket->_len++] = MQTT_PKT_DISCONNECT << 4;
 	
-	//¹Ì¶¨Í·²¿----------------------Ê£Óà³¤¶ÈÖµ-----------------------------------------------
+	//å›ºå®šå¤´éƒ¨----------------------å‰©ä½™é•¿åº¦å€¼-----------------------------------------------
 	mqttPacket->_data[mqttPacket->_len++] = 0;
 	
 	return 0;
@@ -380,10 +380,10 @@ uint1 MQTT_PacketDisConnect(MQTT_PACKET_STRUCTURE *mqttPacket)
 }
 
 /*******************************************************************************
-* º¯ÊıÃû£ºMQTT_UnPacketConnectAck
-* ÃèÊö  £ºÁ¬½ÓÏûÏ¢½â°ü
-* ÊäÈë  £ºrev_data£º½ÓÊÕµÄÊı¾İ
-* Êä³ö  £º1¡¢255-Ê§°Ü ÆäËû-Æ½Ì¨µÄ·µ»ØÂë
+* å‡½æ•°åï¼šMQTT_UnPacketConnectAck
+* æè¿°  ï¼šè¿æ¥æ¶ˆæ¯è§£åŒ…
+* è¾“å…¥  ï¼šrev_dataï¼šæ¥æ”¶çš„æ•°æ®
+* è¾“å‡º  ï¼š1ã€255-å¤±è´¥ å…¶ä»–-å¹³å°çš„è¿”å›ç 
 *******************************************************************************/
 uint8 MQTT_UnPacketConnectAck(uint8 *rev_data)
 {
@@ -399,10 +399,10 @@ uint8 MQTT_UnPacketConnectAck(uint8 *rev_data)
 }
 
 /*******************************************************************************
-* º¯ÊıÃû£ºMQTT_PacketSaveData
-* ÃèÊö  £ºÊı¾İµãÉÏ´«×é°ü
-* ÊäÈë  £ºdevid£ºÉè±¸ID(¿ÉÎª¿Õ) send_buf£ºjson»º´æbuf send_len£ºjson×Ü³¤ type_bin_head£ºbinÎÄ¼şµÄÏûÏ¢Í· type£ºÀàĞÍ
-* Êä³ö  £º0-³É¹¦ 1-Ê§°Ü
+* å‡½æ•°åï¼šMQTT_PacketSaveData
+* æè¿°  ï¼šæ•°æ®ç‚¹ä¸Šä¼ ç»„åŒ…
+* è¾“å…¥  ï¼šdevidï¼šè®¾å¤‡ID(å¯ä¸ºç©º) send_bufï¼šjsonç¼“å­˜buf send_lenï¼šjsonæ€»é•¿ type_bin_headï¼šbinæ–‡ä»¶çš„æ¶ˆæ¯å¤´ typeï¼šç±»å‹
+* è¾“å‡º  ï¼š0-æˆåŠŸ 1-å¤±è´¥
 *******************************************************************************/
 uint1 MQTT_PacketSaveData(int8 *topic, int16 send_len, int8 *type_bin_head, uint8 type, MQTT_PACKET_STRUCTURE *mqttPacket)
 {
@@ -415,10 +415,10 @@ uint1 MQTT_PacketSaveData(int8 *topic, int16 send_len, int8 *type_bin_head, uint
 }
 
 /*******************************************************************************
-* º¯ÊıÃû£ºMQTT_PacketSaveBinData
-* ÃèÊö  £ºÎª½ûÖ¹ÎÄ¼şÉÏ´«×é°ü
-* ÊäÈë  £ºname£ºÊı¾İÁ÷Ãû×Ö file_len£ºÎÄ¼ş³¤¶È mqttPacket£º°üÖ¸Õë
-* Êä³ö  £º0-³É¹¦ 1-Ê§°Ü
+* å‡½æ•°åï¼šMQTT_PacketSaveBinData
+* æè¿°  ï¼šä¸ºç¦æ­¢æ–‡ä»¶ä¸Šä¼ ç»„åŒ…
+* è¾“å…¥  ï¼šnameï¼šæ•°æ®æµåå­— file_lenï¼šæ–‡ä»¶é•¿åº¦ mqttPacketï¼šåŒ…æŒ‡é’ˆ
+* è¾“å‡º  ï¼š0-æˆåŠŸ 1-å¤±è´¥
 *******************************************************************************/
 uint1 MQTT_PacketSaveBinData(const int8 *name, int16 file_len, MQTT_PACKET_STRUCTURE *mqttPacket)
 {
@@ -446,7 +446,7 @@ uint1 MQTT_PacketSaveBinData(const int8 *name, int16 file_len, MQTT_PACKET_STRUC
 		return result;
 	}
 	
-	payload[0] = 2;						//ÀàĞÍ
+	payload[0] = 2;						//ç±»å‹
 		
 	payload[1] = MOSQ_MSB(bin_head_len);
 	payload[2] = MOSQ_LSB(bin_head_len);
@@ -469,18 +469,18 @@ uint1 MQTT_PacketSaveBinData(const int8 *name, int16 file_len, MQTT_PACKET_STRUC
 }
 
 /*******************************************************************************
-* º¯ÊıÃû£ºMQTT_UnPacketCmd
-* ÃèÊö  £ºÃüÁîÏÂ·¢½â°ü
-* ÊäÈë  £ºrev_data£º½ÓÊÕµÄÊı¾İÖ¸Õë cmdid£ºcmdid-uuid req£ºÃüÁî
-* Êä³ö  £º0-³É¹¦ ÆäËû-Ê§°ÜÔ­Òò
+* å‡½æ•°åï¼šMQTT_UnPacketCmd
+* æè¿°  ï¼šå‘½ä»¤ä¸‹å‘è§£åŒ…
+* è¾“å…¥  ï¼šrev_dataï¼šæ¥æ”¶çš„æ•°æ®æŒ‡é’ˆ cmdidï¼šcmdid-uuid reqï¼šå‘½ä»¤
+* è¾“å‡º  ï¼š0-æˆåŠŸ å…¶ä»–-å¤±è´¥åŸå› 
 *******************************************************************************/
 /**
- * @brief ´ÓMQTT PUBLISH±¨ÎÄÖĞ½âÎö³ötopicÖ÷ÌâºÍ¸ºÔØ ploy
- * @param rev_data Ö¸ÏòÍêÕûµÄMQTT PUBLISH±¨ÎÄµÄÖ¸Õë (¹Ì¶¨Í·¡¢Ê£Óà³¤¶È¡¢¿É±äÍ·¡¢¸ºÔØ)
- * @param cmdid Êä³ö²ÎÊı,Ö¸Ïò·ÖÅäµÄ±¨ÎÄÖ÷Ìâtopic×Ö·û´®(µ÷ÓÃÕßĞèÊ¹ÓÃMQTT_FreeBufferº¯ÊıÊÍ·Å)
- * @param req Êä³ö²ÎÊı,Ö¸Ïò·ÖÅäµÄ¸ºÔØÊı¾İ(¿ÉÄÜ²»ÒÔ'\0'½áÎ²,µ«±¾º¯Êı»áÌí¼Ó½áÊø·û,·½±ã×Ö·û´®´¦Àí)
- * @param req_len Êä³ö²ÎÊı,¸ºÔØÊı¾İµÄ³¤¶È(²»º¬Ìí¼ÓµÄ½áÊø·û)
- * @return 0³É¹¦,·Ç0Ê§°Ü
+ * @brief ä»MQTT PUBLISHæŠ¥æ–‡ä¸­è§£æå‡ºtopicä¸»é¢˜å’Œè´Ÿè½½ ploy
+ * @param rev_data æŒ‡å‘å®Œæ•´çš„MQTT PUBLISHæŠ¥æ–‡çš„æŒ‡é’ˆ (å›ºå®šå¤´ã€å‰©ä½™é•¿åº¦ã€å¯å˜å¤´ã€è´Ÿè½½)
+ * @param cmdid è¾“å‡ºå‚æ•°,æŒ‡å‘åˆ†é…çš„æŠ¥æ–‡ä¸»é¢˜topicå­—ç¬¦ä¸²(è°ƒç”¨è€…éœ€ä½¿ç”¨MQTT_FreeBufferå‡½æ•°é‡Šæ”¾)
+ * @param req è¾“å‡ºå‚æ•°,æŒ‡å‘åˆ†é…çš„è´Ÿè½½æ•°æ®(å¯èƒ½ä¸ä»¥'\0'ç»“å°¾,ä½†æœ¬å‡½æ•°ä¼šæ·»åŠ ç»“æŸç¬¦,æ–¹ä¾¿å­—ç¬¦ä¸²å¤„ç†)
+ * @param req_len è¾“å‡ºå‚æ•°,è´Ÿè½½æ•°æ®çš„é•¿åº¦(ä¸å«æ·»åŠ çš„ç»“æŸç¬¦)
+ * @return 0æˆåŠŸ,é0å¤±è´¥
  */
 uint8 MQTT_UnPacketCmd(uint8 *rev_data, int8 **cmdid, int8 **req, uint16 *req_len)
 {
@@ -489,60 +489,60 @@ uint8 MQTT_UnPacketCmd(uint8 *rev_data, int8 **cmdid, int8 **req, uint16 *req_le
     uint16 topic_len;
     uint8 len_bytes;
 
-    // ¼ì²é²ÎÊı
+    // æ£€æŸ¥å‚æ•°
     if (rev_data == NULL || cmdid == NULL || req == NULL || req_len == NULL)
         return 1;
 
-    // Ê£Óà½âÎö³¤¶È(MQTT_ReadLengthÓ¦·µ»ØÊµ¼ÊÕ¼ÓÃµÄ×Ö½ÚÊı£¬²¢Ìî³äremain_len)
+    // å‰©ä½™è§£æé•¿åº¦(MQTT_ReadLengthåº”è¿”å›å®é™…å ç”¨çš„å­—èŠ‚æ•°ï¼Œå¹¶å¡«å……remain_len)
     len_bytes = MQTT_ReadLength(rev_data + 1, 4, &remain_len);
     if (len_bytes == 0 || remain_len == 0)
-        return 2;   // Ê£Óà³¤¶È½âÎöÊ§°Ü
+        return 2;   // å‰©ä½™é•¿åº¦è§£æå¤±è´¥
 
-    // ¼ì²éÊ£Óà³¤¶ÈÊÇ·ñºÏÀí ·ÀÖ¹Ô½½ç
-    if (remain_len > 1024)   // ¿É¸ù¾İÊµ¼ÊÇé¿ö×Ô¼ºµ÷ÕûÉÏÏŞ
+    // æ£€æŸ¥å‰©ä½™é•¿åº¦æ˜¯å¦åˆç† é˜²æ­¢è¶Šç•Œ
+    if (remain_len > 1024)   // å¯æ ¹æ®å®é™…æƒ…å†µè‡ªå·±è°ƒæ•´ä¸Šé™
         return 3;
 
-    // Ö¸Ïò¿É±äÍ·¿ªÊ¼Î»ÖÃ(¹Ì¶¨Í·1×Ö½Ú + Ê£Óà³¤¶È×Ö½ÚÊı)
+    // æŒ‡å‘å¯å˜å¤´å¼€å§‹ä½ç½®(å›ºå®šå¤´1å­—èŠ‚ + å‰©ä½™é•¿åº¦å­—èŠ‚æ•°)
     ptr = rev_data + 1 + len_bytes;
 
-    // Ö÷Ìâ³¤¶È2×Ö½Ú(MSB, LSB)
+    // ä¸»é¢˜é•¿åº¦2å­—èŠ‚(MSB, LSB)
     if (remain_len < 2)
-        return 4;   // Ê£Óà³¤¶È²»×ã2×Ó½Ú,ÎŞ·¨¶ÁÈ¡Ö÷Ìâ³¤¶È
+        return 4;   // å‰©ä½™é•¿åº¦ä¸è¶³2å­èŠ‚,æ— æ³•è¯»å–ä¸»é¢˜é•¿åº¦
     topic_len = ((uint16)ptr[0] << 8) | ptr[1];
 
-    // ¼ì²éÊ£Óà³¤¶ÈÊÇ·ñ°üº¬ÍêÕûµÄÖ÷ÌâºÍÖÁÉÙ0×Ö½Ú¸ºÔØ
+    // æ£€æŸ¥å‰©ä½™é•¿åº¦æ˜¯å¦åŒ…å«å®Œæ•´çš„ä¸»é¢˜å’Œè‡³å°‘0å­—èŠ‚è´Ÿè½½
     if (remain_len < 2 + topic_len)
-        return 5;   // Êı¾İ²»ÍêÕû
+        return 5;   // æ•°æ®ä¸å®Œæ•´
 
-    // ·ÖÅäÄÚ´æ¸øÖ÷Ìâ£¨¼Ó1×Ö½ÚÓÃÓÚ½áÊø·û£©
+    // åˆ†é…å†…å­˜ç»™ä¸»é¢˜ï¼ˆåŠ 1å­—èŠ‚ç”¨äºç»“æŸç¬¦ï¼‰
     *cmdid = (int8 *)MQTT_MallocBuffer(topic_len + 1);
     if (*cmdid == NULL)
-        return 6;    // ÄÚ´æ·ÖÅäÊ§°Ü
+        return 6;    // å†…å­˜åˆ†é…å¤±è´¥
 
-    // ¸´ÖÆÖ÷ÌâÄÚÈİ
+    // å¤åˆ¶ä¸»é¢˜å†…å®¹
     memcpy(*cmdid, ptr + 2, topic_len);
-    (*cmdid)[topic_len] = '\0';   // topic ×Ö·û´®½áÊø
+    (*cmdid)[topic_len] = '\0';   // topic å­—ç¬¦ä¸²ç»“æŸ
 
-    // ¼ÆËã¸ºÔØ³¤¶ÈºÍÆğÊ¼Î»ÖÃ
+    // è®¡ç®—è´Ÿè½½é•¿åº¦å’Œèµ·å§‹ä½ç½®
     *req_len = remain_len - 2 - topic_len;
     if (*req_len > 0)
     {
-				// ·ÖÅä¸ºÔØÄÚ´æ£¨¼Ó1×Ö½ÚÓÃÓÚ½áÊø·û£¬·½±ãºóĞø×Ö·û´®´¦Àí£©
+				// åˆ†é…è´Ÿè½½å†…å­˜ï¼ˆåŠ 1å­—èŠ‚ç”¨äºç»“æŸç¬¦ï¼Œæ–¹ä¾¿åç»­å­—ç¬¦ä¸²å¤„ç†ï¼‰
         *req = (int8 *)MQTT_MallocBuffer(*req_len + 1);
         if (*req == NULL)
         {
-            // ¸ºÔØÄÚ´æ·ÖÅäÊ§°Ü£¬ÊÍ·ÅÒÑ·ÖÅäµÄÖ÷ÌâÄÚ´æ
+            // è´Ÿè½½å†…å­˜åˆ†é…å¤±è´¥ï¼Œé‡Šæ”¾å·²åˆ†é…çš„ä¸»é¢˜å†…å­˜
             MQTT_FreeBuffer(*cmdid);
             *cmdid = NULL;
             return 7;
         }
-        // ¸´ÖÆ¸ºÔØÊı¾İ
+        // å¤åˆ¶è´Ÿè½½æ•°æ®
         memcpy(*req, ptr + 2 + topic_len, *req_len);
-        (*req)[*req_len] = '\0';   // payload ×Ö·û´®½áÊø
+        (*req)[*req_len] = '\0';   // payload å­—ç¬¦ä¸²ç»“æŸ
     }
     else
     {
-        // ¸ºÔØ³¤¶ÈÎª0£¬¿É·ÖÅäÒ»¸ö×Ö½Ú´æ·Å½áÊø·û£¬»òÖ±½ÓÖÃNULL
+        // è´Ÿè½½é•¿åº¦ä¸º0ï¼Œå¯åˆ†é…ä¸€ä¸ªå­—èŠ‚å­˜æ”¾ç»“æŸç¬¦ï¼Œæˆ–ç›´æ¥ç½®NULL
         *req = (int8 *)MQTT_MallocBuffer(1);
         if (*req == NULL)
         {
@@ -553,13 +553,13 @@ uint8 MQTT_UnPacketCmd(uint8 *rev_data, int8 **cmdid, int8 **req, uint16 *req_le
         **req = '\0';
     }
 
-    return 0;   // ³É¹¦
+    return 0;   // æˆåŠŸ
 }
 /*******************************************************************************
-* º¯ÊıÃû£ºMQTT_PacketCmdResp
-* ÃèÊö  £ºÃüÁî»Ø¸´×é°ü
-* ÊäÈë  £ºcmdid£ºcmdid req£ºÃüÁî mqttPacket£º°üÖ¸Õë
-* Êä³ö  £º0-³É¹¦ 1-Ê§°Ü
+* å‡½æ•°åï¼šMQTT_PacketCmdResp
+* æè¿°  ï¼šå‘½ä»¤å›å¤ç»„åŒ…
+* è¾“å…¥  ï¼šcmdidï¼šcmdid reqï¼šå‘½ä»¤ mqttPacketï¼šåŒ…æŒ‡é’ˆ
+* è¾“å‡º  ï¼š0-æˆåŠŸ 1-å¤±è´¥
 *******************************************************************************/
 uint1 MQTT_PacketCmdResp(const int8 *cmdid, const int8 *req, MQTT_PACKET_STRUCTURE *mqttPacket)
 {
@@ -588,10 +588,10 @@ uint1 MQTT_PacketCmdResp(const int8 *cmdid, const int8 *req, MQTT_PACKET_STRUCTU
 }
 
 /*******************************************************************************
-* º¯ÊıÃû£ºMQTT_PacketSubscribe
-* ÃèÊö  £ºSubscribeÏûÏ¢×é°ü
-* ÊäÈë  £ºpkt_id£ºpkt_id qos£ºÏûÏ¢ÖØ·¢´ÎÊı topics£º¶©ÔÄµÄÏûÏ¢ topics_cnt£º¶©ÔÄµÄÏûÏ¢¸öÊı mqttPacket£º°üÖ¸Õë
-* Êä³ö  £º0-³É¹¦ ÆäËû-Ê§°Ü
+* å‡½æ•°åï¼šMQTT_PacketSubscribe
+* æè¿°  ï¼šSubscribeæ¶ˆæ¯ç»„åŒ…
+* è¾“å…¥  ï¼špkt_idï¼špkt_id qosï¼šæ¶ˆæ¯é‡å‘æ¬¡æ•° topicsï¼šè®¢é˜…çš„æ¶ˆæ¯ topics_cntï¼šè®¢é˜…çš„æ¶ˆæ¯ä¸ªæ•° mqttPacketï¼šåŒ…æŒ‡é’ˆ
+* è¾“å‡º  ï¼š0-æˆåŠŸ å…¶ä»–-å¤±è´¥
 *******************************************************************************/
 uint8 MQTT_PacketSubscribe(uint16 pkt_id, enum MqttQosLevel qos, const int8 *topics[], uint8 topics_cnt, MQTT_PACKET_STRUCTURE *mqttPacket)
 {
@@ -603,7 +603,7 @@ uint8 MQTT_PacketSubscribe(uint16 pkt_id, enum MqttQosLevel qos, const int8 *top
 	if(pkt_id == 0)
 		return 1;
 	
-	//¼ÆËãtopic³¤¶È-------------------------------------------------------------------------
+	//è®¡ç®—topicé•¿åº¦-------------------------------------------------------------------------
 	for(; i < topics_cnt; i++)
 	{
 		if(topics[i] == NULL)
@@ -615,17 +615,17 @@ uint8 MQTT_PacketSubscribe(uint16 pkt_id, enum MqttQosLevel qos, const int8 *top
 	//2 bytes packet id + topic filter(2 bytes topic + topic length + 1 byte reserve)------
 	remain_len = 2 + 3 * topics_cnt + topic_len;
 	
-	//·ÖÅäÄÚ´æ------------------------------------------------------------------------------
+	//åˆ†é…å†…å­˜------------------------------------------------------------------------------
 	MQTT_NewBuffer(mqttPacket, remain_len + 5);
 	if(mqttPacket->_data == NULL)
 		return 3;
 	
-/*************************************¹Ì¶¨Í·²¿***********************************************/
+/*************************************å›ºå®šå¤´éƒ¨***********************************************/
 	
-	//¹Ì¶¨Í·²¿----------------------Í·²¿ÏûÏ¢-------------------------------------------------
+	//å›ºå®šå¤´éƒ¨----------------------å¤´éƒ¨æ¶ˆæ¯-------------------------------------------------
 	mqttPacket->_data[mqttPacket->_len++] = MQTT_PKT_SUBSCRIBE << 4 | 0x02;
 	
-	//¹Ì¶¨Í·²¿----------------------Ê£Óà³¤¶ÈÖµ-----------------------------------------------
+	//å›ºå®šå¤´éƒ¨----------------------å‰©ä½™é•¿åº¦å€¼-----------------------------------------------
 	len = MQTT_DumpLength(remain_len, mqttPacket->_data + mqttPacket->_len);
 	if(len < 0)
 	{
@@ -659,10 +659,10 @@ uint8 MQTT_PacketSubscribe(uint16 pkt_id, enum MqttQosLevel qos, const int8 *top
 }
 
 /*******************************************************************************
-* º¯ÊıÃû£ºMQTT_UnPacketSubscrebe
-* ÃèÊö  £ºSubscribeµÄ»Ø¸´ÏûÏ¢½â°ü
-* ÊäÈë  £ºrev_data£º½ÓÊÕµ½µÄĞÅÏ¢
-* Êä³ö  £º0-³É¹¦ ÆäËû-Ê§°Ü
+* å‡½æ•°åï¼šMQTT_UnPacketSubscrebe
+* æè¿°  ï¼šSubscribeçš„å›å¤æ¶ˆæ¯è§£åŒ…
+* è¾“å…¥  ï¼šrev_dataï¼šæ¥æ”¶åˆ°çš„ä¿¡æ¯
+* è¾“å‡º  ï¼š0-æˆåŠŸ å…¶ä»–-å¤±è´¥
 *******************************************************************************/
 uint8 MQTT_UnPacketSubscribe(uint8 *rev_data)
 {
@@ -697,10 +697,10 @@ uint8 MQTT_UnPacketSubscribe(uint8 *rev_data)
 }
 
 /*******************************************************************************
-* º¯ÊıÃû£ºMQTT_PacketUnSubscribe
-* ÃèÊö  £ºUnSubscribeÏûÏ¢×é°ü
-* ÊäÈë  £ºpkt_id£ºpkt_id qos£ºÏûÏ¢ÖØ·¢´ÎÊı topics£º¶©ÔÄµÄÏûÏ¢ topics_cnt£º¶©ÔÄµÄÏûÏ¢¸öÊı mqttPacket£º°üÖ¸Õë
-* Êä³ö  £º0-³É¹¦ ÆäËû-Ê§°Ü
+* å‡½æ•°åï¼šMQTT_PacketUnSubscribe
+* æè¿°  ï¼šUnSubscribeæ¶ˆæ¯ç»„åŒ…
+* è¾“å…¥  ï¼špkt_idï¼špkt_id qosï¼šæ¶ˆæ¯é‡å‘æ¬¡æ•° topicsï¼šè®¢é˜…çš„æ¶ˆæ¯ topics_cntï¼šè®¢é˜…çš„æ¶ˆæ¯ä¸ªæ•° mqttPacketï¼šåŒ…æŒ‡é’ˆ
+* è¾“å‡º  ï¼š0-æˆåŠŸ å…¶ä»–-å¤±è´¥
 *******************************************************************************/
 uint8 MQTT_PacketUnSubscribe(uint16 pkt_id, const int8 *topics[], uint8 topics_cnt, MQTT_PACKET_STRUCTURE *mqttPacket)
 {
@@ -712,7 +712,7 @@ uint8 MQTT_PacketUnSubscribe(uint16 pkt_id, const int8 *topics[], uint8 topics_c
 	if(pkt_id == 0)
 		return 1;
 	
-	//¼ÆËãtopic³¤¶È-------------------------------------------------------------------------
+	//è®¡ç®—topicé•¿åº¦-------------------------------------------------------------------------
 	for(; i < topics_cnt; i++)
 	{
 		if(topics[i] == NULL)
@@ -724,18 +724,18 @@ uint8 MQTT_PacketUnSubscribe(uint16 pkt_id, const int8 *topics[], uint8 topics_c
 	//2 bytes packet id, 2 bytes topic length + topic + 1 byte reserve---------------------
 	remain_len = 2 + (topics_cnt << 1) + topic_len;
 	
-	//·ÖÅäÄÚ´æ------------------------------------------------------------------------------
+	//åˆ†é…å†…å­˜------------------------------------------------------------------------------
 	
 	MQTT_NewBuffer(mqttPacket, remain_len + 5);
 	if(mqttPacket->_data == NULL)
 		return 3;
 	
-/*************************************¹Ì¶¨Í·²¿***********************************************/
+/*************************************å›ºå®šå¤´éƒ¨***********************************************/
 	
-	//¹Ì¶¨Í·²¿----------------------Í·²¿ÏûÏ¢-------------------------------------------------
+	//å›ºå®šå¤´éƒ¨----------------------å¤´éƒ¨æ¶ˆæ¯-------------------------------------------------
 	mqttPacket->_data[mqttPacket->_len++] = MQTT_PKT_UNSUBSCRIBE << 4 | 0x02;
 	
-	//¹Ì¶¨Í·²¿----------------------Ê£Óà³¤¶ÈÖµ-----------------------------------------------
+	//å›ºå®šå¤´éƒ¨----------------------å‰©ä½™é•¿åº¦å€¼-----------------------------------------------
 	len = MQTT_DumpLength(remain_len, mqttPacket->_data + mqttPacket->_len);
 	if(len < 0)
 	{
@@ -767,10 +767,10 @@ uint8 MQTT_PacketUnSubscribe(uint16 pkt_id, const int8 *topics[], uint8 topics_c
 }
 
 /*******************************************************************************
-* º¯ÊıÃû£ºMQTT_UnPacketUnSubscribe
-* ÃèÊö  £ºUnSubscribeµÄ»Ø¸´ÏûÏ¢½â°ü
-* ÊäÈë  £ºrev_data£º½ÓÊÕµ½µÄĞÅÏ¢
-* Êä³ö  £º0-³É¹¦ ÆäËû-Ê§°Ü
+* å‡½æ•°åï¼šMQTT_UnPacketUnSubscribe
+* æè¿°  ï¼šUnSubscribeçš„å›å¤æ¶ˆæ¯è§£åŒ…
+* è¾“å…¥  ï¼šrev_dataï¼šæ¥æ”¶åˆ°çš„ä¿¡æ¯
+* è¾“å‡º  ï¼š0-æˆåŠŸ å…¶ä»–-å¤±è´¥
 *******************************************************************************/
 uint1 MQTT_UnPacketUnSubscribe(uint8 *rev_data)
 {
@@ -787,10 +787,10 @@ uint1 MQTT_UnPacketUnSubscribe(uint8 *rev_data)
 }
 
 /*******************************************************************************
-* º¯ÊıÃû£ºMQTT_PacketPublish
-* ÃèÊö  £ºPulishÏûÏ¢×é°ü
-* ÊäÈë  £ºpkt_id£ºpkt_id topic£º·¢²¼µÄtopic payload£ºÏûÏ¢Ìå payload_len£ºÏûÏ¢Ìå³¤¶È qos£ºÖØ·¢´ÎÊı retain£ºÀëÏßÏûÏ¢ÍÆËÍ own£º mqttPacket£º°üÖ¸Õë
-* Êä³ö  £º0-³É¹¦ ÆäËû-Ê§°Ü
+* å‡½æ•°åï¼šMQTT_PacketPublish
+* æè¿°  ï¼šPulishæ¶ˆæ¯ç»„åŒ…
+* è¾“å…¥  ï¼špkt_idï¼špkt_id topicï¼šå‘å¸ƒçš„topic payloadï¼šæ¶ˆæ¯ä½“ payload_lenï¼šæ¶ˆæ¯ä½“é•¿åº¦ qosï¼šé‡å‘æ¬¡æ•° retainï¼šç¦»çº¿æ¶ˆæ¯æ¨é€ ownï¼š mqttPacketï¼šåŒ…æŒ‡é’ˆ
+* è¾“å‡º  ï¼š0-æˆåŠŸ å…¶ä»–-å¤±è´¥
 *******************************************************************************/
 uint8 MQTT_PacketPublish(uint16 pkt_id, const int8 *topic,
 						const int8 *payload, uint32 payload_len,
@@ -803,41 +803,41 @@ uint8 MQTT_PacketPublish(uint16 pkt_id, const int8 *topic,
 	int32 len = 0;
 	uint8 flags = 0;
 	
-	//pkt_id¼ì²é----------------------------------------------------------------------------
+	//pkt_idæ£€æŸ¥----------------------------------------------------------------------------
 	if(pkt_id == 0)
 		return 1;
 	
-	//$dpÎªÏµÍ³ÉÏ´«Êı¾İµãµÄÖ¸Áî--------------------------------------------------------------
+	//$dpä¸ºç³»ç»Ÿä¸Šä¼ æ•°æ®ç‚¹çš„æŒ‡ä»¤--------------------------------------------------------------
 	for(topic_len = 0; topic[topic_len] != '\0'; ++topic_len)
 	{
 		if((topic[topic_len] == '#') || (topic[topic_len] == '+'))
 			return 2;
 	}
 	
-	//PublishÏûÏ¢---------------------------------------------------------------------------
+	//Publishæ¶ˆæ¯---------------------------------------------------------------------------
 	flags |= MQTT_PKT_PUBLISH << 4;
 	
-	//retain±êÖ¾----------------------------------------------------------------------------
+	//retainæ ‡å¿—----------------------------------------------------------------------------
 	if(retain)
 		flags |= 0x01;
 	
-	//×Ü³¤¶È--------------------------------------------------------------------------------
+	//æ€»é•¿åº¦--------------------------------------------------------------------------------
 	total_len = topic_len + payload_len + 2;
 	
-	//qos¼¶±ğ--Ö÷ÒªÓÃÓÚPUBLISH£¨·¢²¼Ì¬£©ÏûÏ¢µÄ£¬±£Ö¤ÏûÏ¢´«µİµÄ´ÎÊı-----------------------------
+	//qosçº§åˆ«--ä¸»è¦ç”¨äºPUBLISHï¼ˆå‘å¸ƒæ€ï¼‰æ¶ˆæ¯çš„ï¼Œä¿è¯æ¶ˆæ¯ä¼ é€’çš„æ¬¡æ•°-----------------------------
 	switch(qos)
 	{
 		case MQTT_QOS_LEVEL0:
-			flags |= MQTT_CONNECT_WILL_QOS0;	//×î¶àÒ»´Î
+			flags |= MQTT_CONNECT_WILL_QOS0;	//æœ€å¤šä¸€æ¬¡
 		break;
 		
 		case MQTT_QOS_LEVEL1:
-			flags |= 0x02;						//×îÉÙÒ»´Î
+			flags |= 0x02;						//æœ€å°‘ä¸€æ¬¡
 			total_len += 2;
 		break;
 		
 		case MQTT_QOS_LEVEL2:
-			flags |= 0x04;						//Ö»ÓĞÒ»´Î
+			flags |= 0x04;						//åªæœ‰ä¸€æ¬¡
 			total_len += 2;
 		break;
 		
@@ -845,7 +845,7 @@ uint8 MQTT_PacketPublish(uint16 pkt_id, const int8 *topic,
 		return 3;
 	}
 	
-	//·ÖÅäÄÚ´æ------------------------------------------------------------------------------
+	//åˆ†é…å†…å­˜------------------------------------------------------------------------------
 
 	if(payload[0] == 2)
 	{
@@ -874,12 +874,12 @@ uint8 MQTT_PacketPublish(uint16 pkt_id, const int8 *topic,
 	}
 
 
-/*************************************¹Ì¶¨Í·²¿***********************************************/
+/*************************************å›ºå®šå¤´éƒ¨***********************************************/
 	
-	//¹Ì¶¨Í·²¿----------------------Í·²¿ÏûÏ¢-------------------------------------------------
+	//å›ºå®šå¤´éƒ¨----------------------å¤´éƒ¨æ¶ˆæ¯-------------------------------------------------
 	mqttPacket->_data[mqttPacket->_len++] = flags;
 	
-	//¹Ì¶¨Í·²¿----------------------Ê£Óà³¤¶ÈÖµ-----------------------------------------------
+	//å›ºå®šå¤´éƒ¨----------------------å‰©ä½™é•¿åº¦å€¼-----------------------------------------------
 	len = MQTT_DumpLength(total_len, mqttPacket->_data + mqttPacket->_len);
 	if(len < 0)
 	{
@@ -889,9 +889,9 @@ uint8 MQTT_PacketPublish(uint16 pkt_id, const int8 *topic,
 	else
 		mqttPacket->_len += len;
 	
-/*************************************¿É±äÍ·²¿***********************************************/
+/*************************************å¯å˜å¤´éƒ¨***********************************************/
 	
-	//¿É±äÍ·²¿----------------------Ğ´Èëtopic³¤¶È¡¢topic-------------------------------------
+	//å¯å˜å¤´éƒ¨----------------------å†™å…¥topicé•¿åº¦ã€topic-------------------------------------
 	mqttPacket->_data[mqttPacket->_len++] = MOSQ_MSB(topic_len);
 	mqttPacket->_data[mqttPacket->_len++] = MOSQ_LSB(topic_len);
 	
@@ -903,7 +903,7 @@ uint8 MQTT_PacketPublish(uint16 pkt_id, const int8 *topic,
 		mqttPacket->_data[mqttPacket->_len++] = MOSQ_LSB(pkt_id);
 	}
 	
-	//¿É±äÍ·²¿----------------------Ğ´Èëpayload----------------------------------------------
+	//å¯å˜å¤´éƒ¨----------------------å†™å…¥payload----------------------------------------------
 	if(payload != NULL)
 	{
 		if(payload[0] == 2)
@@ -923,10 +923,10 @@ uint8 MQTT_PacketPublish(uint16 pkt_id, const int8 *topic,
 }
 
 /*******************************************************************************
-* º¯ÊıÃû£ºMQTT_UnPacketPublish
-* ÃèÊö  £ºPublishÏûÏ¢½â°ü
-* ÊäÈë  £ºflags£ºMQTTÏà¹Ø±êÖ¾ĞÅÏ¢ pkt£ºÖ¸Ïò¿É±äÍ·²¿ size£º¹Ì¶¨Í·²¿ÖĞµÄÊ£Óà³¤¶ÈĞÅÏ¢
-* Êä³ö  £º0-³É¹¦ ÆäËû-Ê§°ÜÔ­Òò
+* å‡½æ•°åï¼šMQTT_UnPacketPublish
+* æè¿°  ï¼šPublishæ¶ˆæ¯è§£åŒ…
+* è¾“å…¥  ï¼šflagsï¼šMQTTç›¸å…³æ ‡å¿—ä¿¡æ¯ pktï¼šæŒ‡å‘å¯å˜å¤´éƒ¨ sizeï¼šå›ºå®šå¤´éƒ¨ä¸­çš„å‰©ä½™é•¿åº¦ä¿¡æ¯
+* è¾“å‡º  ï¼š0-æˆåŠŸ å…¶ä»–-å¤±è´¥åŸå› 
 *******************************************************************************/
 uint8 MQTT_UnPacketPublish(uint8 *rev_data, int8 **topic, uint16 *topic_len, int8 **payload, uint16 *payload_len, uint8 *qos, uint16 *pkt_id)
 {
@@ -948,7 +948,7 @@ uint8 MQTT_UnPacketPublish(uint8 *rev_data, int8 **topic, uint16 *topic_len, int
 	if(remain_len < *topic_len + 2)
 		return 255;
 	
-	if(strstr((int8 *)msgPtr + 2, CMD_TOPIC_PREFIX) != NULL)	//Èç¹ûÊÇÃüÁîÏÂ·¢
+	if(strstr((int8 *)msgPtr + 2, CMD_TOPIC_PREFIX) != NULL)	//å¦‚æœæ˜¯å‘½ä»¤ä¸‹å‘
 		return MQTT_PKT_CMD;
 	
 	switch(*qos)
@@ -958,18 +958,18 @@ uint8 MQTT_UnPacketPublish(uint8 *rev_data, int8 **topic, uint16 *topic_len, int
 			if(0 != dup)
 				return 255;
 
-			*topic = MQTT_MallocBuffer(*topic_len + 1);			//Îªtopic·ÖÅäÄÚ´æ
+			*topic = MQTT_MallocBuffer(*topic_len + 1);			//ä¸ºtopicåˆ†é…å†…å­˜
 			if(*topic == NULL)
 				return 255;
 			
 			memset(*topic, 0, *topic_len + 1);
-			memcpy(*topic, (int8 *)msgPtr + 2, *topic_len);		//¸´ÖÆÊı¾İ
+			memcpy(*topic, (int8 *)msgPtr + 2, *topic_len);		//å¤åˆ¶æ•°æ®
 			
-			*payload_len = remain_len - 2 - *topic_len;			//Îªpayload·ÖÅäÄÚ´æ
+			*payload_len = remain_len - 2 - *topic_len;			//ä¸ºpayloadåˆ†é…å†…å­˜
 			*payload = MQTT_MallocBuffer(*payload_len + 1);
-			if(*payload == NULL)								//Èç¹ûÊ§°Ü
+			if(*payload == NULL)								//å¦‚æœå¤±è´¥
 			{
-				MQTT_FreeBuffer(*topic);						//ÔòĞèÒª°ÑtopicµÄÄÚ´æÊÍ·Åµô
+				MQTT_FreeBuffer(*topic);						//åˆ™éœ€è¦æŠŠtopicçš„å†…å­˜é‡Šæ”¾æ‰
 				return 255;
 			}
 			
@@ -988,18 +988,18 @@ uint8 MQTT_UnPacketPublish(uint8 *rev_data, int8 **topic, uint16 *topic_len, int
 			if(pkt_id == 0)
 				return 255;
 			
-			*topic = MQTT_MallocBuffer(*topic_len + 1);			//Îªtopic·ÖÅäÄÚ´æ
+			*topic = MQTT_MallocBuffer(*topic_len + 1);			//ä¸ºtopicåˆ†é…å†…å­˜
 			if(*topic == NULL)
 				return 255;
 			
 			memset(*topic, 0, *topic_len + 1);
-			memcpy(*topic, (int8 *)msgPtr + 2, *topic_len);		//¸´ÖÆÊı¾İ
+			memcpy(*topic, (int8 *)msgPtr + 2, *topic_len);		//å¤åˆ¶æ•°æ®
 			
 			*payload_len = remain_len - 4 - *topic_len;
-			*payload = MQTT_MallocBuffer(*payload_len + 1);		//Îªpayload·ÖÅäÄÚ´æ
-			if(*payload == NULL)								//Èç¹ûÊ§°Ü
+			*payload = MQTT_MallocBuffer(*payload_len + 1);		//ä¸ºpayloadåˆ†é…å†…å­˜
+			if(*payload == NULL)								//å¦‚æœå¤±è´¥
 			{
-				MQTT_FreeBuffer(*topic);						//ÔòĞèÒª°ÑtopicµÄÄÚ´æÊÍ·Åµô
+				MQTT_FreeBuffer(*topic);						//åˆ™éœ€è¦æŠŠtopicçš„å†…å­˜é‡Šæ”¾æ‰
 				return 255;
 			}
 			
@@ -1020,10 +1020,10 @@ uint8 MQTT_UnPacketPublish(uint8 *rev_data, int8 **topic, uint16 *topic_len, int
 }
 
 /*******************************************************************************
-* º¯ÊıÃû£ºMQTT_PacketPublishAck
-* ÃèÊö  £ºPublish AckÏûÏ¢×é°ü¡£µ±ÊÕµ½µÄPublishÏûÏ¢µÄQoSµÈ¼¶Îª1Ê±£¬ĞèÒªAck»Ø¸´
-* ÊäÈë  £ºpkt_id£ºpacket id mqttPacket£º°üÖ¸Õë
-* Êä³ö  £º0-³É¹¦ 1-Ê§°ÜÔ­Òò
+* å‡½æ•°åï¼šMQTT_PacketPublishAck
+* æè¿°  ï¼šPublish Ackæ¶ˆæ¯ç»„åŒ…ã€‚å½“æ”¶åˆ°çš„Publishæ¶ˆæ¯çš„QoSç­‰çº§ä¸º1æ—¶ï¼Œéœ€è¦Ackå›å¤
+* è¾“å…¥  ï¼špkt_idï¼špacket id mqttPacketï¼šåŒ…æŒ‡é’ˆ
+* è¾“å‡º  ï¼š0-æˆåŠŸ 1-å¤±è´¥åŸå› 
 *******************************************************************************/
 uint1 MQTT_PacketPublishAck(uint16 pkt_id, MQTT_PACKET_STRUCTURE *mqttPacket)
 {
@@ -1032,17 +1032,17 @@ uint1 MQTT_PacketPublishAck(uint16 pkt_id, MQTT_PACKET_STRUCTURE *mqttPacket)
 	if(mqttPacket->_data == NULL)
 		return 1;
 	
-/*************************************¹Ì¶¨Í·²¿***********************************************/
+/*************************************å›ºå®šå¤´éƒ¨***********************************************/
 	
-	//¹Ì¶¨Í·²¿----------------------Í·²¿ÏûÏ¢-------------------------------------------------
+	//å›ºå®šå¤´éƒ¨----------------------å¤´éƒ¨æ¶ˆæ¯-------------------------------------------------
 	mqttPacket->_data[mqttPacket->_len++] = MQTT_PKT_PUBACK << 4;
 	
-	//¹Ì¶¨Í·²¿----------------------Ê£Óà³¤¶È-------------------------------------------------
+	//å›ºå®šå¤´éƒ¨----------------------å‰©ä½™é•¿åº¦-------------------------------------------------
 	mqttPacket->_data[mqttPacket->_len++] = 2;
 	
-/*************************************¿É±äÍ·²¿***********************************************/
+/*************************************å¯å˜å¤´éƒ¨***********************************************/
 	
-	//¿É±äÍ·²¿----------------------pkt_id³¤¶È-----------------------------------------------
+	//å¯å˜å¤´éƒ¨----------------------pkt_idé•¿åº¦-----------------------------------------------
 	mqttPacket->_data[mqttPacket->_len++] = pkt_id >> 8;
 	mqttPacket->_data[mqttPacket->_len++] = pkt_id & 0xff;
 	
@@ -1051,10 +1051,10 @@ uint1 MQTT_PacketPublishAck(uint16 pkt_id, MQTT_PACKET_STRUCTURE *mqttPacket)
 }
 
 /*******************************************************************************
-* º¯ÊıÃû£ºMQTT_UnPacketPublishAck
-* ÃèÊö  £ºPublish AckÏûÏ¢½â°ü
-* ÊäÈë  £ºrev_data£ºÊÕµ½µÄÊı¾İ
-* Êä³ö  £º0-³É¹¦ 1-Ê§°ÜÔ­Òò
+* å‡½æ•°åï¼šMQTT_UnPacketPublishAck
+* æè¿°  ï¼šPublish Ackæ¶ˆæ¯è§£åŒ…
+* è¾“å…¥  ï¼šrev_dataï¼šæ”¶åˆ°çš„æ•°æ®
+* è¾“å‡º  ï¼š0-æˆåŠŸ 1-å¤±è´¥åŸå› 
 *******************************************************************************/
 uint1 MQTT_UnPacketPublishAck(uint8 *rev_data)
 {
@@ -1070,10 +1070,10 @@ uint1 MQTT_UnPacketPublishAck(uint8 *rev_data)
 }
 
 /*******************************************************************************
-* º¯ÊıÃû£ºMQTT_PacketPublishRec
-* ÃèÊö  £ºPublish RecÏûÏ¢×é°ü¡£µ±ÊÕµ½µÄPublishÏûÏ¢µÄQoSµÈ¼¶Îª2Ê±£¬ÏÈÊÕµ½rec
-* ÊäÈë  £ºpkt_id£ºpacket id mqttPacket£º°üÖ¸Õë
-* Êä³ö  £º0-³É¹¦ 1-Ê§°ÜÔ­Òò
+* å‡½æ•°åï¼šMQTT_PacketPublishRec
+* æè¿°  ï¼šPublish Recæ¶ˆæ¯ç»„åŒ…ã€‚å½“æ”¶åˆ°çš„Publishæ¶ˆæ¯çš„QoSç­‰çº§ä¸º2æ—¶ï¼Œå…ˆæ”¶åˆ°rec
+* è¾“å…¥  ï¼špkt_idï¼špacket id mqttPacketï¼šåŒ…æŒ‡é’ˆ
+* è¾“å‡º  ï¼š0-æˆåŠŸ 1-å¤±è´¥åŸå› 
 *******************************************************************************/
 uint1 MQTT_PacketPublishRec(uint16 pkt_id, MQTT_PACKET_STRUCTURE *mqttPacket)
 {
@@ -1082,17 +1082,17 @@ uint1 MQTT_PacketPublishRec(uint16 pkt_id, MQTT_PACKET_STRUCTURE *mqttPacket)
 	if(mqttPacket->_data == NULL)
 		return 1;
 	
-/*************************************¹Ì¶¨Í·²¿***********************************************/
+/*************************************å›ºå®šå¤´éƒ¨***********************************************/
 	
-	//¹Ì¶¨Í·²¿----------------------Í·²¿ÏûÏ¢-------------------------------------------------
+	//å›ºå®šå¤´éƒ¨----------------------å¤´éƒ¨æ¶ˆæ¯-------------------------------------------------
 	mqttPacket->_data[mqttPacket->_len++] = MQTT_PKT_PUBREC << 4;
 	
-	//¹Ì¶¨Í·²¿----------------------Ê£Óà³¤¶È-------------------------------------------------
+	//å›ºå®šå¤´éƒ¨----------------------å‰©ä½™é•¿åº¦-------------------------------------------------
 	mqttPacket->_data[mqttPacket->_len++] = 2;
 	
-/*************************************¿É±äÍ·²¿***********************************************/
+/*************************************å¯å˜å¤´éƒ¨***********************************************/
 	
-	//¿É±äÍ·²¿----------------------pkt_id³¤¶È-----------------------------------------------
+	//å¯å˜å¤´éƒ¨----------------------pkt_idé•¿åº¦-----------------------------------------------
 	mqttPacket->_data[mqttPacket->_len++] = pkt_id >> 8;
 	mqttPacket->_data[mqttPacket->_len++] = pkt_id & 0xff;
 	
@@ -1101,10 +1101,10 @@ uint1 MQTT_PacketPublishRec(uint16 pkt_id, MQTT_PACKET_STRUCTURE *mqttPacket)
 }
 
 /*******************************************************************************
-* º¯ÊıÃû£ºMQTT_UnPacketPublishRec
-* ÃèÊö  £ºPublish RecÏûÏ¢½â°ü
-* ÊäÈë  £ºrev_data£º½ÓÊÕµ½µÄÊı¾İ
-* Êä³ö  £º0-³É¹¦ 1-Ê§°Ü
+* å‡½æ•°åï¼šMQTT_UnPacketPublishRec
+* æè¿°  ï¼šPublish Recæ¶ˆæ¯è§£åŒ…
+* è¾“å…¥  ï¼šrev_dataï¼šæ¥æ”¶åˆ°çš„æ•°æ®
+* è¾“å‡º  ï¼š0-æˆåŠŸ 1-å¤±è´¥
 *******************************************************************************/
 uint1 MQTT_UnPacketPublishRec(uint8 *rev_data)
 {
@@ -1120,10 +1120,10 @@ uint1 MQTT_UnPacketPublishRec(uint8 *rev_data)
 }
 
 /*******************************************************************************
-* º¯ÊıÃû£ºMQTT_PacketPublishRel
-* ÃèÊö  £ºPublish RelÏûÏ¢×é°ü¡£µ±ÊÕµ½µÄPublishÏûÏ¢µÄQoSµÈ¼¶Îª2Ê±£¬ÏÈÊÕµ½rec£¬ÔÙ»Ø¸´rel
-* ÊäÈë  £ºpkt_id£ºpacket id mqttPacket£º°üÖ¸Õë
-* Êä³ö  £º0-³É¹¦ 1-Ê§°ÜÔ­Òò
+* å‡½æ•°åï¼šMQTT_PacketPublishRel
+* æè¿°  ï¼šPublish Relæ¶ˆæ¯ç»„åŒ…ã€‚å½“æ”¶åˆ°çš„Publishæ¶ˆæ¯çš„QoSç­‰çº§ä¸º2æ—¶ï¼Œå…ˆæ”¶åˆ°recï¼Œå†å›å¤rel
+* è¾“å…¥  ï¼špkt_idï¼špacket id mqttPacketï¼šåŒ…æŒ‡é’ˆ
+* è¾“å‡º  ï¼š0-æˆåŠŸ 1-å¤±è´¥åŸå› 
 *******************************************************************************/
 uint1 MQTT_PacketPublishRel(uint16 pkt_id, MQTT_PACKET_STRUCTURE *mqttPacket)
 {
@@ -1132,17 +1132,17 @@ uint1 MQTT_PacketPublishRel(uint16 pkt_id, MQTT_PACKET_STRUCTURE *mqttPacket)
 	if(mqttPacket->_data == NULL)
 		return 1;
 	
-/*************************************¹Ì¶¨Í·²¿***********************************************/
+/*************************************å›ºå®šå¤´éƒ¨***********************************************/
 	
-	//¹Ì¶¨Í·²¿----------------------Í·²¿ÏûÏ¢-------------------------------------------------
+	//å›ºå®šå¤´éƒ¨----------------------å¤´éƒ¨æ¶ˆæ¯-------------------------------------------------
 	mqttPacket->_data[mqttPacket->_len++] = MQTT_PKT_PUBREL << 4 | 0x02;
 	
-	//¹Ì¶¨Í·²¿----------------------Ê£Óà³¤¶È-------------------------------------------------
+	//å›ºå®šå¤´éƒ¨----------------------å‰©ä½™é•¿åº¦-------------------------------------------------
 	mqttPacket->_data[mqttPacket->_len++] = 2;
 	
-/*************************************¿É±äÍ·²¿***********************************************/
+/*************************************å¯å˜å¤´éƒ¨***********************************************/
 	
-	//¿É±äÍ·²¿----------------------pkt_id³¤¶È-----------------------------------------------
+	//å¯å˜å¤´éƒ¨----------------------pkt_idé•¿åº¦-----------------------------------------------
 	mqttPacket->_data[mqttPacket->_len++] = pkt_id >> 8;
 	mqttPacket->_data[mqttPacket->_len++] = pkt_id & 0xff;
 	
@@ -1151,10 +1151,10 @@ uint1 MQTT_PacketPublishRel(uint16 pkt_id, MQTT_PACKET_STRUCTURE *mqttPacket)
 }
 
 /*******************************************************************************
-* º¯ÊıÃû£ºMQTT_UnPacketPublishRel
-* ÃèÊö  £ºPublish RelÏûÏ¢½â°ü
-* ÊäÈë  £ºrev_data£º½ÓÊÕµ½µÄÊı¾İ
-* Êä³ö  £º0-³É¹¦ 1-Ê§°Ü
+* å‡½æ•°åï¼šMQTT_UnPacketPublishRel
+* æè¿°  ï¼šPublish Relæ¶ˆæ¯è§£åŒ…
+* è¾“å…¥  ï¼šrev_dataï¼šæ¥æ”¶åˆ°çš„æ•°æ®
+* è¾“å‡º  ï¼š0-æˆåŠŸ 1-å¤±è´¥
 *******************************************************************************/
 uint1 MQTT_UnPacketPublishRel(uint8 *rev_data, uint16 pkt_id)
 {
@@ -1170,10 +1170,10 @@ uint1 MQTT_UnPacketPublishRel(uint8 *rev_data, uint16 pkt_id)
 }
 
 /*******************************************************************************
-* º¯ÊıÃû£ºMQTT_PacketPublishComp
-* ÃèÊö  £ºPublish CompÏûÏ¢×é°ü¡£µ±ÊÕµ½µÄPublishÏûÏ¢µÄQoSµÈ¼¶Îª2Ê±£¬ÏÈÊÕµ½rec£¬ÔÙ»Ø¸´rel
-* ÊäÈë  £ºpkt_id£ºpacket id mqttPacket£º°üÖ¸Õë
-* Êä³ö  £º0-³É¹¦ 1-Ê§°ÜÔ­Òò
+* å‡½æ•°åï¼šMQTT_PacketPublishComp
+* æè¿°  ï¼šPublish Compæ¶ˆæ¯ç»„åŒ…ã€‚å½“æ”¶åˆ°çš„Publishæ¶ˆæ¯çš„QoSç­‰çº§ä¸º2æ—¶ï¼Œå…ˆæ”¶åˆ°recï¼Œå†å›å¤rel
+* è¾“å…¥  ï¼špkt_idï¼špacket id mqttPacketï¼šåŒ…æŒ‡é’ˆ
+* è¾“å‡º  ï¼š0-æˆåŠŸ 1-å¤±è´¥åŸå› 
 *******************************************************************************/
 uint1 MQTT_PacketPublishComp(uint16 pkt_id, MQTT_PACKET_STRUCTURE *mqttPacket)
 {
@@ -1182,17 +1182,17 @@ uint1 MQTT_PacketPublishComp(uint16 pkt_id, MQTT_PACKET_STRUCTURE *mqttPacket)
 	if(mqttPacket->_data == NULL)
 		return 1;
 	
-/*************************************¹Ì¶¨Í·²¿***********************************************/
+/*************************************å›ºå®šå¤´éƒ¨***********************************************/
 	
-	//¹Ì¶¨Í·²¿----------------------Í·²¿ÏûÏ¢-------------------------------------------------
+	//å›ºå®šå¤´éƒ¨----------------------å¤´éƒ¨æ¶ˆæ¯-------------------------------------------------
 	mqttPacket->_data[mqttPacket->_len++] = MQTT_PKT_PUBCOMP << 4;
 	
-	//¹Ì¶¨Í·²¿----------------------Ê£Óà³¤¶È-------------------------------------------------
+	//å›ºå®šå¤´éƒ¨----------------------å‰©ä½™é•¿åº¦-------------------------------------------------
 	mqttPacket->_data[mqttPacket->_len++] = 2;
 	
-/*************************************¿É±äÍ·²¿***********************************************/
+/*************************************å¯å˜å¤´éƒ¨***********************************************/
 	
-	//¿É±äÍ·²¿----------------------pkt_id³¤¶È-----------------------------------------------
+	//å¯å˜å¤´éƒ¨----------------------pkt_idé•¿åº¦-----------------------------------------------
 	mqttPacket->_data[mqttPacket->_len++] = pkt_id >> 8;
 	mqttPacket->_data[mqttPacket->_len++] = pkt_id & 0xff;
 	
@@ -1201,10 +1201,10 @@ uint1 MQTT_PacketPublishComp(uint16 pkt_id, MQTT_PACKET_STRUCTURE *mqttPacket)
 }
 
 /*******************************************************************************
-* º¯ÊıÃû£ºMQTT_UnPacketPublishComp
-* ÃèÊö  £ºPublish CompÏûÏ¢½â°ü
-* ÊäÈë  £ºrev_data£º½ÓÊÕµ½µÄÊı¾İ
-* Êä³ö  £º0-³É¹¦ 1-Ê§°Ü
+* å‡½æ•°åï¼šMQTT_UnPacketPublishComp
+* æè¿°  ï¼šPublish Compæ¶ˆæ¯è§£åŒ…
+* è¾“å…¥  ï¼šrev_dataï¼šæ¥æ”¶åˆ°çš„æ•°æ®
+* è¾“å‡º  ï¼š0-æˆåŠŸ 1-å¤±è´¥
 *******************************************************************************/
 uint1 MQTT_UnPacketPublishComp(uint8 *rev_data)
 {
@@ -1220,10 +1220,10 @@ uint1 MQTT_UnPacketPublishComp(uint8 *rev_data)
 }
 
 /*******************************************************************************
-* º¯ÊıÃû£ºMQTT_PacketPing
-* ÃèÊö  £ºĞÄÌøÇëÇó×é°ü
-* ÊäÈë  £ºmqttPacket£º°üÖ¸Õë
-* Êä³ö  £º0-³É¹¦ 1-Ê§°Ü
+* å‡½æ•°åï¼šMQTT_PacketPing
+* æè¿°  ï¼šå¿ƒè·³è¯·æ±‚ç»„åŒ…
+* è¾“å…¥  ï¼šmqttPacketï¼šåŒ…æŒ‡é’ˆ
+* è¾“å‡º  ï¼š0-æˆåŠŸ 1-å¤±è´¥
 *******************************************************************************/
 uint1 MQTT_PacketPing(MQTT_PACKET_STRUCTURE *mqttPacket)
 {
@@ -1232,12 +1232,12 @@ uint1 MQTT_PacketPing(MQTT_PACKET_STRUCTURE *mqttPacket)
 	if(mqttPacket->_data == NULL)
 		return 1;
 	
-/*************************************¹Ì¶¨Í·²¿***********************************************/
+/*************************************å›ºå®šå¤´éƒ¨***********************************************/
 	
-	//¹Ì¶¨Í·²¿----------------------Í·²¿ÏûÏ¢-------------------------------------------------
+	//å›ºå®šå¤´éƒ¨----------------------å¤´éƒ¨æ¶ˆæ¯-------------------------------------------------
 	mqttPacket->_data[mqttPacket->_len++] = MQTT_PKT_PINGREQ << 4;
 	
-	//¹Ì¶¨Í·²¿----------------------Ê£Óà³¤¶È-------------------------------------------------
+	//å›ºå®šå¤´éƒ¨----------------------å‰©ä½™é•¿åº¦-------------------------------------------------
 	mqttPacket->_data[mqttPacket->_len++] = 0;
 	
 	return 0;

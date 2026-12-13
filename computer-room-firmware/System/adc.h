@@ -3,17 +3,17 @@
 
 #include "stm32f10x.h"
 
-// ³õÊ¼»¯ADC1£¨×Ô¶¯È·±£Ö»Ö´ĞĞÒ»´Î£©
+// åˆå§‹åŒ–ADC1ï¼ˆè‡ªåŠ¨ç¡®ä¿åªæ‰§è¡Œä¸€æ¬¡ï¼‰
 void ADC1_Init(void);
 
-// ³õÊ¼»¯ADC2£¨×Ô¶¯È·±£Ö»Ö´ĞĞÒ»´Î£©
+// åˆå§‹åŒ–ADC2ï¼ˆè‡ªåŠ¨ç¡®ä¿åªæ‰§è¡Œä¸€æ¬¡ï¼‰
 void ADC2_Init(void);
 
-// Í¨ÓÃ¶ÁÈ¡º¯Êı£º´ÓÖ¸¶¨µÄADCºÍÍ¨µÀ¶ÁÈ¡Ò»´Î×ª»»Öµ
-// ²ÎÊı: ADCx - ADC1 »ò ADC2
-//       channel - Í¨µÀºÅ (Èç ADC_Channel_1, ADC_Channel_9 µÈ)
-//       sampleTime - ²ÉÑùÊ±¼ä (Èç ADC_SampleTime_55Cycles5)
-// ·µ»Ø: 12Î»ADCÖµ (0-4095)
+// é€šç”¨è¯»å–å‡½æ•°ï¼šä»æŒ‡å®šçš„ADCå’Œé€šé“è¯»å–ä¸€æ¬¡è½¬æ¢å€¼
+// å‚æ•°: ADCx - ADC1 æˆ– ADC2
+//       channel - é€šé“å· (å¦‚ ADC_Channel_1, ADC_Channel_9 ç­‰)
+//       sampleTime - é‡‡æ ·æ—¶é—´ (å¦‚ ADC_SampleTime_55Cycles5)
+// è¿”å›: 12ä½ADCå€¼ (0-4095)
 uint16_t ADC_GetAnalog(ADC_TypeDef* ADCx, uint8_t channel, uint8_t sampleTime);
 
 #endif

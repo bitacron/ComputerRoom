@@ -20,52 +20,57 @@
 
 
 extern unsigned char esp8266_buf[128];
-extern u8 alarmFlag;//ÊÇ·ñ±¨¾¯µÄ±êÖ¾
+extern u8 alarmFlag;//æ˜¯å¦æŠ¥è­¦çš„æ ‡å¿—
 extern u8 alarm_is_free;
 /*******************************************************************************
-* º¯ÊıÃû£ºOneNet_DevLink
-* ÃèÊö  £ºÓëonenet´´½¨Á¬½Ó¡£ÓëonenetÆ½Ì¨½¨Á¢Á¬½Ó
-* ÊäÈë  £ºÎŞ
-* Êä³ö  £º1-³É¹¦ 0-Ê§°Ü
+* å‡½æ•°åï¼šOneNet_DevLink
+* æè¿°  ï¼šä¸onenetåˆ›å»ºè¿æ¥ã€‚ä¸onenetå¹³å°å»ºç«‹è¿æ¥
+* è¾“å…¥  ï¼šæ— 
+* è¾“å‡º  ï¼š1-æˆåŠŸ 0-å¤±è´¥
 *******************************************************************************/
 _Bool OneNet_DevLink(void)
 {
 	
-	MQTT_PACKET_STRUCTURE mqttPacket = {NULL, 0, 0, 0};					//Ğ­Òé°ü
+	MQTT_PACKET_STRUCTURE mqttPacket = {NULL, 0, 0, 0};					//åè®®åŒ…
 
 	unsigned char *dataPtr;
 	
 	_Bool status = 1;
 	
 	UsartPrintf(USART_DEBUG, "OneNet_DevLink\r\n"
-							"PROID: %s,	AUIF: %s,	DEVID:%s	--- Á¬½ÓÖĞ....\r\n"
+							"PROID: %s,	AUIF: %s,	DEVID:%s	--- Connecting....\r\n"
                         , PROID, AUTH_INFO, DEVID);
 	
 	if(MQTT_PacketConnect(PROID, AUTH_INFO, DEVID, 256, 1, MQTT_QOS_LEVEL0, NULL, NULL, 0, &mqttPacket) == 0)
 	{
-		ESP8266_SendData(mqttPacket._data, mqttPacket._len);			//ÉÏ´«Æ½Ì¨
+		ESP8266_SendData(mqttPacket._data, mqttPacket._len);			//ä¸Šä¼ å¹³å°
 		
-		dataPtr = ESP8266_GetIPD(250);									//µÈ´ıÆ½Ì¨ÏìÓ¦
+		dataPtr = ESP8266_GetIPD(250);									//ç­‰å¾…å¹³å°å“åº”
 		if(dataPtr != NULL)
 		{
 			if(MQTT_UnPacketRecv(dataPtr) == MQTT_PKT_CONNACK)
 			{
 				switch(MQTT_UnPacketConnectAck(dataPtr))
 				{
-					case 0:UsartPrintf(USART_DEBUG, "Tips:	Á¬½Ó³É¹¦\r\n");status = 0;break;
-					
-					case 1:UsartPrintf(USART_DEBUG, "WARN:	Á¬½ÓÊ§°Ü£ºĞ­Òé´íÎó\r\n");break;
-					case 2:UsartPrintf(USART_DEBUG, "WARN:	Á¬½ÓÊ§°Ü£º·Ç·¨µÄclientid\r\n");break;
-					case 3:UsartPrintf(USART_DEBUG, "WARN:	Á¬½ÓÊ§°Ü£º·şÎñÆ÷Ê§°Ü\r\n");break;
-					case 4:UsartPrintf(USART_DEBUG, "WARN:	Á¬½ÓÊ§°Ü£ºÓÃ»§Ãû»òÃÜÂë´íÎó\r\n");break;
-					case 5:UsartPrintf(USART_DEBUG, "WARN:	Á¬½ÓÊ§°Ü£º·Ç·¨Á´½Ó(±ÈÈçtoken·Ç·¨)\r\n");break;
-					
-					default:UsartPrintf(USART_DEBUG, "ERR:	Á¬½ÓÊ§°Ü£ºÎ´Öª´íÎó\r\n");break;
+					  // è¿æ¥æˆåŠŸ
+						case 0:UsartPrintf(USART_DEBUG, "Tips:\tMQTT connection accepted\r\n");status = 0;break;
+					  // åè®®ç‰ˆæœ¬ä¸å—æ”¯æŒ
+						case 1:UsartPrintf(USART_DEBUG, "WARN:\tMQTT connection refused: Unacceptable protocol version\r\n");break;
+					  // å®¢æˆ·ç«¯æ ‡è¯†ç¬¦è¢«æ‹’ç»
+						case 2:UsartPrintf(USART_DEBUG, "WARN:\tMQTT connection refused: Client ID rejected\r\n");break;
+					  // 	æœåŠ¡å™¨ä¸å¯ç”¨
+						case 3:UsartPrintf(USART_DEBUG, "WARN:\tMQTT connection refused: Server unavailable\r\n");break;
+					  // ç”¨æˆ·åæˆ–å¯†ç é”™è¯¯
+						case 4:UsartPrintf(USART_DEBUG, "WARN:\tMQTT connection refused: Bad username or password\r\n");break;
+					  // 	æœªè·æˆæƒ
+						case 5:UsartPrintf(USART_DEBUG, "WARN:\tMQTT connection refused: Not authorized\r\n");break;
+					  // æœªçŸ¥çš„ MQTT è¿æ¥å“åº”
+						default:UsartPrintf(USART_DEBUG, "ERR:\tInvalid or unknown MQTT CONNACK response\r\n");break;
 				}
 			}
 		}
 		
-		MQTT_DeleteBuffer(&mqttPacket);								//É¾°ü
+		MQTT_DeleteBuffer(&mqttPacket);								//åˆ åŒ…
 	}
 	else
 		UsartPrintf(USART_DEBUG, "WARN:	MQTT_PacketConnect Failed\r\n");
@@ -84,10 +89,10 @@ extern uint8_t ldrDig;
 //extern u8 led;
 
 /*******************************************************************************
-* º¯ÊıÃû£ºOneNet_FillBuf
-* ÃèÊö  £ºÌî³ä OneNET ÊôĞÔÉÏ±¨ JSON
-* ÊäÈë  £ºbuf-Êä³ö»º³å
-* Êä³ö  £ºpayload ³¤¶È
+* å‡½æ•°åï¼šOneNet_FillBuf
+* æè¿°  ï¼šå¡«å…… OneNET å±æ€§ä¸ŠæŠ¥ JSON
+* è¾“å…¥  ï¼šbuf-è¾“å‡ºç¼“å†²
+* è¾“å‡º  ï¼špayload é•¿åº¦
 *******************************************************************************/
 unsigned char OneNet_FillBuf(char *buf)
 {
@@ -116,15 +121,15 @@ unsigned char OneNet_FillBuf(char *buf)
 }
 
 /*******************************************************************************
-* º¯ÊıÃû£ºOneNet_SendData
-* ÃèÊö  £ºÉÏ´«Êı¾İµ½Æ½Ì¨
-* ÊäÈë  £ºtype£º·¢ËÍÊı¾İµÄ¸ñÊ½
-* Êä³ö  £ºÎŞ
+* å‡½æ•°åï¼šOneNet_SendData
+* æè¿°  ï¼šä¸Šä¼ æ•°æ®åˆ°å¹³å°
+* è¾“å…¥  ï¼štypeï¼šå‘é€æ•°æ®çš„æ ¼å¼
+* è¾“å‡º  ï¼šæ— 
 *******************************************************************************/
 void OneNet_SendData(void)
 {
 	
-	MQTT_PACKET_STRUCTURE mqttPacket = {NULL, 0, 0, 0};												//Ğ­Òé°ü
+	MQTT_PACKET_STRUCTURE mqttPacket = {NULL, 0, 0, 0};												//åè®®åŒ…
 	
 	char buf[128];
   char topic[64]; // MQTT topic
@@ -132,22 +137,22 @@ void OneNet_SendData(void)
 	short body_len = 0, i = 0;
 	
 	UsartPrintf(USART_DEBUG, "Tips:	OneNet_SendData-MQTT\r\n");
-	memset(buf, 0, sizeof(buf));//Çå¿ÕÊı×éÄÚÈİ
+	memset(buf, 0, sizeof(buf));//æ¸…ç©ºæ•°ç»„å†…å®¹
 	sprintf(topic, "$sys/032xlmj49q/test/thing/property/post");
 	sprintf(topic, "$sys/%s/%s/thing/property/post", PROID, DEVID);
 	
-	body_len = OneNet_FillBuf(buf);	//»ñÈ¡µ±Ç°ĞèÒª·¢ËÍµÄÊı¾İÁ÷µÄ×Ü³¤¶È
+	body_len = OneNet_FillBuf(buf);	//è·å–å½“å‰éœ€è¦å‘é€çš„æ•°æ®æµçš„æ€»é•¿åº¦
 	UsartPrintf(USART_DEBUG,"%s\r\n",buf);
 	if(body_len)
 	{
-		if(MQTT_PacketSaveData(topic, body_len, NULL, 5, &mqttPacket) == 0)							//·â°ü
+		if(MQTT_PacketSaveData(topic, body_len, NULL, 5, &mqttPacket) == 0)							//å°åŒ…
 		{
 			for(; i < body_len; i++){
 				mqttPacket._data[mqttPacket._len++] = buf[i];
 			}
 			UsartPrintf(USART_DEBUG, "ESP8266_SendData\r\n");
-			ESP8266_SendData(mqttPacket._data, mqttPacket._len);									//ÉÏ´«Êı¾İµ½Æ½Ì¨
-			MQTT_DeleteBuffer(&mqttPacket);															//É¾°ü
+			ESP8266_SendData(mqttPacket._data, mqttPacket._len);									//ä¸Šä¼ æ•°æ®åˆ°å¹³å°
+			MQTT_DeleteBuffer(&mqttPacket);															//åˆ åŒ…
 		}
 		else
 			UsartPrintf(USART_DEBUG, "WARN:EDP_NewBuffer Failed\r\n");
@@ -157,23 +162,23 @@ void OneNet_SendData(void)
 
 
 /*******************************************************************************
-* º¯ÊıÃû£ºOneNET_Publish
-* ÃèÊö  £º·¢²¼ÏûÏ¢
-* ÊäÈë  £ºtopic£º·¢²¼µÄÖ÷Ìâ msg£ºÏûÏ¢ÄÚÈİ
-* Êä³ö  £ºÎŞ
+* å‡½æ•°åï¼šOneNET_Publish
+* æè¿°  ï¼šå‘å¸ƒæ¶ˆæ¯
+* è¾“å…¥  ï¼štopicï¼šå‘å¸ƒçš„ä¸»é¢˜ msgï¼šæ¶ˆæ¯å†…å®¹
+* è¾“å‡º  ï¼šæ— 
 *******************************************************************************/
 void OneNET_Publish(const char *topic, const char *msg)
 {
 
-	MQTT_PACKET_STRUCTURE mqtt_packet = {NULL, 0, 0, 0};						//Ğ­Òé°ü
+	MQTT_PACKET_STRUCTURE mqtt_packet = {NULL, 0, 0, 0};						//åè®®åŒ…
 	
 	//UsartPrintf(USART_DEBUG, "Publish Topic: %s, Msg: %s\r\n", topic, msg);
 	
 	if(MQTT_PacketPublish(MQTT_PUBLISH_ID, topic, msg, strlen(msg), MQTT_QOS_LEVEL0, 0, 1, &mqtt_packet) == 0)
 	{
-		ESP8266_SendData(mqtt_packet._data, mqtt_packet._len);					//ÏòÆ½Ì¨·¢ËÍ¶©ÔÄÇëÇó
+		ESP8266_SendData(mqtt_packet._data, mqtt_packet._len);					//å‘å¹³å°å‘é€è®¢é˜…è¯·æ±‚
 		
-		MQTT_DeleteBuffer(&mqtt_packet);										//É¾°ü
+		MQTT_DeleteBuffer(&mqtt_packet);										//åˆ åŒ…
 	}
 
 }
@@ -181,15 +186,15 @@ void OneNET_Publish(const char *topic, const char *msg)
 
 
 /*******************************************************************************
-* º¯ÊıÃû£ºOneNET_Subscribe
-* ÃèÊö  £º¶©ÔÄ
-* ÊäÈë  £ºDev_Rro_Set //Éè±¸ÊôĞÔÉÏ±¨ Dev_Att_Acq //Éè±¸ÊôĞÔ»ñÈ¡
-* Êä³ö  £ºÎŞ
+* å‡½æ•°åï¼šOneNET_Subscribe
+* æè¿°  ï¼šè®¢é˜…
+* è¾“å…¥  ï¼šDev_Rro_Set //è®¾å¤‡å±æ€§ä¸ŠæŠ¥ Dev_Att_Acq //è®¾å¤‡å±æ€§è·å–
+* è¾“å‡º  ï¼šæ— 
 *******************************************************************************/
 void OneNET_Subscribe(u8 Sub)
 {
 	
-	MQTT_PACKET_STRUCTURE mqtt_packet = {NULL, 0, 0, 0};						//Ğ­Òé°ü
+	MQTT_PACKET_STRUCTURE mqtt_packet = {NULL, 0, 0, 0};						//åè®®åŒ…
 	
 	char topic_buf[56];
 	const char *topic = topic_buf;
@@ -209,22 +214,22 @@ void OneNET_Subscribe(u8 Sub)
 	
 	if(MQTT_PacketSubscribe(MQTT_SUBSCRIBE_ID, MQTT_QOS_LEVEL0, &topic, 1, &mqtt_packet) == 0)
 	{
-		ESP8266_SendData(mqtt_packet._data, mqtt_packet._len);					//ÏòÆ½Ì¨·¢ËÍ¶©ÔÄÇëÇó
+		ESP8266_SendData(mqtt_packet._data, mqtt_packet._len);					//å‘å¹³å°å‘é€è®¢é˜…è¯·æ±‚
 		
-		MQTT_DeleteBuffer(&mqtt_packet);										//É¾°ü
+		MQTT_DeleteBuffer(&mqtt_packet);										//åˆ åŒ…
 	}
 
 }
 /*******************************************************************************
-* º¯ÊıÃû£ºOneNet_RevPro
-* ÃèÊö  £ºÆ½Ì¨·µ»ØÊı¾İ¼ì²â
-* ÊäÈë  £ºdataPtr£ºÆ½Ì¨·µ»ØµÄÊı¾İ
-* Êä³ö  £ºÎŞ
+* å‡½æ•°åï¼šOneNet_RevPro
+* æè¿°  ï¼šå¹³å°è¿”å›æ•°æ®æ£€æµ‹
+* è¾“å…¥  ï¼šdataPtrï¼šå¹³å°è¿”å›çš„æ•°æ®
+* è¾“å‡º  ï¼šæ— 
 *******************************************************************************/
 void OneNet_RevPro(unsigned char *cmd)
 {
 	
-	MQTT_PACKET_STRUCTURE mqttPacket = {NULL, 0, 0, 0};								//Ğ­Òé°ü
+	MQTT_PACKET_STRUCTURE mqttPacket = {NULL, 0, 0, 0};								//åè®®åŒ…
 	
 	char *req_payload = NULL;
 	char *cmdid_topic = NULL;
@@ -242,25 +247,25 @@ void OneNet_RevPro(unsigned char *cmd)
 	type = MQTT_UnPacketRecv(cmd);
 	switch(type)
 	{
-		case MQTT_PKT_CMD:															//ÃüÁîÏÂ·¢
+		case MQTT_PKT_CMD:															//å‘½ä»¤ä¸‹å‘
 			
-			result = MQTT_UnPacketCmd(cmd, &cmdid_topic, &req_payload, &req_len);	//½â³ötopicºÍÏûÏ¢Ìå
+			result = MQTT_UnPacketCmd(cmd, &cmdid_topic, &req_payload, &req_len);	//è§£å‡ºtopicå’Œæ¶ˆæ¯ä½“
 			if(result == 0)
 			{
 				printf("cmdid: %s, req: %s, req_len: %d\r\n", cmdid_topic, req_payload, req_len);
 				
-				if(MQTT_PacketCmdResp(cmdid_topic, req_payload, &mqttPacket) == 0)	//ÃüÁî»Ø¸´×é°ü
+				if(MQTT_PacketCmdResp(cmdid_topic, req_payload, &mqttPacket) == 0)	//å‘½ä»¤å›å¤ç»„åŒ…
 				{
 					printf("Tips:	Send CmdResp\r\n");
 					
-					ESP8266_SendData(mqttPacket._data, mqttPacket._len);			//»Ø¸´ÃüÁî
-					MQTT_DeleteBuffer(&mqttPacket);									//É¾°ü
+					ESP8266_SendData(mqttPacket._data, mqttPacket._len);			//å›å¤å‘½ä»¤
+					MQTT_DeleteBuffer(&mqttPacket);									//åˆ åŒ…
 				}
 			}
 		
 		break;
 			
-		case MQTT_PKT_PUBACK:														//·¢ËÍPublishÏûÏ¢£¬Æ½Ì¨»Ø¸´µÄAck
+		case MQTT_PKT_PUBACK:														//å‘é€Publishæ¶ˆæ¯ï¼Œå¹³å°å›å¤çš„Ack
 		
 			if(MQTT_UnPacketPublishAck(cmd) == 0)
 //				printf("Tips:	MQTT Publish Send OK\r\n");
@@ -272,31 +277,31 @@ void OneNet_RevPro(unsigned char *cmd)
 		break;
 	}
 	
-	ESP8266_Clear();									//Çå¿Õ»º´æ
+	ESP8266_Clear();									//æ¸…ç©ºç¼“å­˜
 	
 	if(result == -1)
 		return;
 	
-	dataPtr = strchr(req_payload, ':');					//ËÑË÷'}'
+	dataPtr = strchr(req_payload, ':');					//æœç´¢'}'
 
-	if(dataPtr != NULL && result != -1)					//Èç¹ûÕÒµ½ÁË
+	if(dataPtr != NULL && result != -1)					//å¦‚æœæ‰¾åˆ°äº†
 	{
 		dataPtr++;
 		
-		while(*dataPtr >= '0' && *dataPtr <= '9')		//ÅĞ¶ÏÊÇ·ñÊÇÏÂ·¢µÄÃüÁî¿ØÖÆÊı¾İ
+		while(*dataPtr >= '0' && *dataPtr <= '9')		//åˆ¤æ–­æ˜¯å¦æ˜¯ä¸‹å‘çš„å‘½ä»¤æ§åˆ¶æ•°æ®
 		{
 			numBuf[num++] = *dataPtr++;
 		}
 		numBuf[num] = 0;
 		
-		num = atoi((const char *)numBuf);				//×ªÎªÊıÖµĞÎÊ½
+		num = atoi((const char *)numBuf);				//è½¬ä¸ºæ•°å€¼å½¢å¼
 		
-		if(strstr((char *)req_payload, "onoff"))		//ËÑË÷"onoff"
+		if(strstr((char *)req_payload, "onoff"))		//æœç´¢"onoff"
 		{
 			printf("onoff = %d", num);
 			//led = num;
 		}
-		else if(strstr((char *)req_payload, "switch"))		//ËÑË÷"switch"
+		else if(strstr((char *)req_payload, "switch"))		//æœç´¢"switch"
 		{
 			printf("switch = %d", num);
 			velue1 = num;
